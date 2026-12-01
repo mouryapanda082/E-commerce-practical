@@ -1,0 +1,3119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenLeaf Goods — Everyday Sustainable Essentials</title>
+  <meta name="description" content="GreenLeaf Goods offers thoughtfully crafted, plastic-free everyday sustainable essentials from bamboo, organic cotton, steel, and upcycled botanicals." />
+  <style>
+    :root {
+      --forest: #1B4332;
+      --forest-dark: #133124;
+      --forest-soft: #265943;
+      --sage: #40916C;
+      --sage-light: #52B788;
+      --sage-pale: #E8F3EC;
+      --cream: #F8F9FA;
+      --cream-warm: #F4F5F0;
+      --surface: #FFFFFF;
+      --charcoal: #1E293B;
+      --slate: #475569;
+      --muted: #64748B;
+      --border: rgba(27, 67, 50, 0.12);
+      --border-subtle: rgba(30, 41, 59, 0.08);
+      --shadow-sm: 0 2px 8px rgba(27, 67, 50, 0.06);
+      --shadow-md: 0 10px 30px rgba(27, 67, 50, 0.09);
+      --shadow-lg: 0 20px 50px rgba(19, 49, 36, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+      --header-h: 74px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img, svg {
+      display: block;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--sage);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background: rgba(248, 249, 250, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow var(--transition), background var(--transition);
+    }
+
+    .site-header.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--forest);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.22);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      color: var(--forest);
+    }
+
+    .brand-tagline {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .brand-tagline {
+        display: block;
+      }
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 32px;
+    }
+
+    @media (min-width: 680px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      position: relative;
+      padding: 6px 2px;
+      transition: color var(--transition);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--sage);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform var(--transition);
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--forest);
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--forest);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 9px 16px 9px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(27, 67, 50, 0.2);
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .cart-trigger:hover {
+      background: var(--forest-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.28);
+    }
+
+    .cart-trigger:active {
+      transform: translateY(0);
+    }
+
+    .cart-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      background: var(--sage);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+    }
+
+    .cart-badge.bump {
+      transform: scale(1.28);
+      background: var(--sage-light);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--forest);
+      cursor: pointer;
+    }
+
+    @media (min-width: 680px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    .mobile-nav {
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px 18px;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mobile-nav a {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      color: var(--charcoal);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .mobile-nav a:hover {
+      background: var(--sage-pale);
+      color: var(--forest);
+    }
+
+    @media (min-width: 680px) {
+      .mobile-nav.open {
+        display: none;
+      }
+    }
+
+    /* Section Scroll Margins */
+    section[id] {
+      scroll-margin-top: calc(var(--header-h) + 12px);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, #F8F9FA 0%, #EEF5F0 58%, #E4F0E8 100%);
+      padding: 48px 0 64px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        padding: 72px 0 84px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 56px;
+      }
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(64, 145, 108, 0.12);
+      color: var(--forest);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+      border: 1px solid rgba(64, 145, 108, 0.22);
+    }
+
+    .hero-title {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 4.6vw, 3.6rem);
+      line-height: 1.09;
+      letter-spacing: -0.025em;
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 30px;
+      font-size: clamp(1.02rem, 1.5vw, 1.16rem);
+      color: var(--slate);
+      max-width: 54ch;
+      line-height: 1.65;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--forest);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 14px 28px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(27, 67, 50, 0.24);
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: var(--forest-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(27, 67, 50, 0.3);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--forest);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 13px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .btn-secondary:hover {
+      background: var(--sage-pale);
+      border-color: var(--sage);
+      transform: translateY(-1px);
+    }
+
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 28px;
+      font-size: 0.86rem;
+      color: var(--slate);
+      font-weight: 500;
+    }
+
+    .hero-trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-trust-item svg {
+      color: var(--sage);
+      flex-shrink: 0;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-art-card {
+      width: 100%;
+      max-width: 470px;
+      background: var(--surface);
+      border-radius: 30px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .hero-art-card svg {
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+    }
+
+    .hero-floating-badge {
+      position: absolute;
+      bottom: 28px;
+      left: -10px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (max-width: 520px) {
+      .hero-floating-badge {
+        left: 12px;
+        bottom: 12px;
+        padding: 9px 12px;
+      }
+    }
+
+    .floating-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--sage-pale);
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .floating-badge-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.2;
+    }
+
+    .floating-badge-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Section Headings */
+    .section {
+      padding: 72px 0;
+    }
+
+    @media (max-width: 680px) {
+      .section {
+        padding: 52px 0;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      color: var(--forest);
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+    }
+
+    .section-lead {
+      margin: 0;
+      color: var(--slate);
+      max-width: 60ch;
+      font-size: 1rem;
+    }
+
+    /* Catalogue Controls */
+    .catalogue-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 860px) {
+      .catalogue-controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 40px 11px 43px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      background: var(--cream);
+      color: var(--charcoal);
+      font-size: 0.94rem;
+      transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(64, 145, 108, 0.15);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(30, 41, 59, 0.08);
+      color: var(--charcoal);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--charcoal);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--sage);
+      color: var(--forest);
+      background: var(--sage-pale);
+    }
+
+    .filter-pill.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.22);
+    }
+
+    .catalogue-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 980px) {
+      .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(64, 145, 108, 0.35);
+    }
+
+    .product-visual-wrap {
+      position: relative;
+      padding: 18px;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .product-visual-wrap svg {
+      width: 100%;
+      height: 100%;
+      max-height: 210px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .product-visual-wrap svg {
+      transform: scale(1.04);
+    }
+
+    .category-chip {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--forest);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(27, 67, 50, 0.12);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .quick-view-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--forest);
+      border: 1px solid rgba(27, 67, 50, 0.16);
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+    }
+
+    .quick-view-pill:hover {
+      background: var(--forest);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .product-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .impact-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--sage-pale);
+      color: var(--forest);
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid rgba(64, 145, 108, 0.2);
+    }
+
+    .impact-badge svg {
+      color: var(--sage);
+      flex-shrink: 0;
+    }
+
+    .product-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1.32;
+    }
+
+    .product-title-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: color var(--transition);
+    }
+
+    .product-title-btn:hover {
+      color: var(--forest);
+    }
+
+    .product-desc {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--slate);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      margin-top: 4px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .product-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--forest);
+      letter-spacing: -0.02em;
+    }
+
+    .add-cart-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--forest);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .add-cart-btn:hover {
+      background: var(--sage);
+      transform: translateY(-1px);
+    }
+
+    .add-cart-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Empty Catalogue State */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 24px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .empty-state h3 {
+      margin: 14px 0 6px;
+      color: var(--forest);
+      font-size: 1.15rem;
+    }
+
+    .empty-state p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Impact Strip */
+    .impact-section {
+      padding: 64px 0;
+      background: var(--cream-warm);
+    }
+
+    .impact-banner {
+      background: var(--forest);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 44px 32px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (min-width: 768px) {
+      .impact-banner {
+        padding: 54px 52px;
+      }
+    }
+
+    .impact-banner::before {
+      content: "";
+      position: absolute;
+      top: -90px;
+      right: -70px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(82, 183, 136, 0.24) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .impact-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .impact-top .section-eyebrow {
+      color: #95D5B2;
+    }
+
+    .impact-top .section-title {
+      color: #fff;
+    }
+
+    .impact-top p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 58ch;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (min-width: 720px) {
+      .impact-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+    }
+
+    .impact-stat-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      backdrop-filter: blur(8px);
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .impact-stat-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .impact-stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(149, 213, 178, 0.18);
+      color: #B7E4C7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .impact-stat-value {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 2.8vw, 2.2rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .impact-stat-label {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #D8F3DC;
+      margin-bottom: 6px;
+    }
+
+    .impact-stat-note {
+      margin: 0;
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.74);
+      line-height: 1.5;
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .reviews-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stars {
+      display: inline-flex;
+      gap: 3px;
+      color: #D97706;
+    }
+
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--forest);
+      background: var(--sage-pale);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .review-quote {
+      margin: 0;
+      color: var(--charcoal);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .review-product-tag {
+      font-size: 0.8rem;
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .reviewer-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .reviewer-name {
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--charcoal);
+      line-height: 1.25;
+    }
+
+    .reviewer-loc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #132A1F;
+      color: rgba(255, 255, 255, 0.86);
+      padding: 60px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding-bottom: 42px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    @media (min-width: 820px) {
+      .footer-grid {
+        grid-template-columns: 1.15fr 0.75fr 1.1fr;
+        gap: 44px;
+      }
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand .brand-icon {
+      background: var(--sage);
+    }
+
+    .footer-brand-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .footer-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.74);
+      max-width: 42ch;
+      line-height: 1.6;
+    }
+
+    .footer-heading {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #B7E4C7;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.8);
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .newsletter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .newsletter-row {
+        flex-direction: row;
+        gap: 8px;
+      }
+    }
+
+    .newsletter-input {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 0.92rem;
+    }
+
+    .newsletter-input::placeholder {
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    .newsletter-input:focus {
+      outline: none;
+      border-color: #95D5B2;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .newsletter-btn {
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--sage);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--transition);
+    }
+
+    .newsletter-btn:hover {
+      background: var(--sage-light);
+    }
+
+    .newsletter-msg {
+      min-height: 22px;
+      font-size: 0.86rem;
+      color: #B7E4C7;
+      margin: 2px 0 0;
+    }
+
+    .newsletter-msg.error {
+      color: #FCA5A5;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    /* Overlay & Slide-Out Cart Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 40px rgba(15, 23, 42, 0.18);
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--charcoal);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      line-height: 1;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .icon-close-btn:hover {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    .drawer-eco-strip {
+      background: var(--sage-pale);
+      color: var(--forest);
+      padding: 10px 24px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid rgba(64, 145, 108, 0.18);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cart-empty {
+      margin: auto 0;
+      text-align: center;
+      padding: 36px 12px;
+    }
+
+    .cart-empty h4 {
+      margin: 14px 0 6px;
+      color: var(--forest);
+      font-size: 1.08rem;
+    }
+
+    .cart-empty p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--cream);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .cart-item-thumb {
+      width: 74px;
+      height: 74px;
+      border-radius: 12px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .cart-item-thumb svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .cart-item-details {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .cart-item-title {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1.3;
+    }
+
+    .cart-remove-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .cart-remove-btn:hover {
+      color: #B91C1C;
+      background: rgba(185, 28, 28, 0.08);
+    }
+
+    .cart-item-impact {
+      font-size: 0.76rem;
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    .cart-item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: var(--forest);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .qty-btn:hover {
+      background: var(--sage-pale);
+    }
+
+    .qty-val {
+      min-width: 26px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    .cart-item-price {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--forest);
+    }
+
+    .drawer-footer {
+      padding: 20px 24px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--slate);
+    }
+
+    .summary-row.total {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--forest);
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--forest);
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .checkout-btn:hover:not(:disabled) {
+      background: var(--forest-dark);
+      transform: translateY(-1px);
+    }
+
+    .checkout-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .continue-link-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px;
+      text-align: center;
+    }
+
+    .continue-link-btn:hover {
+      color: var(--forest);
+      text-decoration: underline;
+    }
+
+    /* Modals (Quick View + Order Confirmation) */
+    .modal-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+
+    .modal-wrap.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      position: relative;
+      transform: scale(0.95) translateY(10px);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-wrap.open .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 2;
+    }
+
+    .qv-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 700px) {
+      .qv-grid {
+        grid-template-columns: 0.95fr 1.05fr;
+      }
+    }
+
+    .qv-visual {
+      padding: 34px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+    }
+
+    .qv-visual svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+    }
+
+    .qv-content {
+      padding: 32px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .qv-category {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    .qv-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--forest);
+      line-height: 1.22;
+      padding-right: 28px;
+    }
+
+    .qv-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--forest);
+    }
+
+    .qv-desc {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--slate);
+      line-height: 1.6;
+    }
+
+    .qv-specs {
+      background: var(--cream);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: var(--slate);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .qv-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    /* Order Confirmation Modal */
+    .order-modal-card {
+      max-width: 500px;
+      padding: 34px 28px 28px;
+      text-align: center;
+    }
+
+    .order-check-circle {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: var(--sage-pale);
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(64, 145, 108, 0.35);
+    }
+
+    .order-modal-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      color: var(--forest);
+    }
+
+    .order-id-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--forest);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin: 10px 0 18px;
+    }
+
+    .order-summary-box {
+      text-align: left;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+    }
+
+    .order-summary-items {
+      list-style: none;
+      margin: 0 0 12px;
+      padding: 0 0 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .order-summary-items li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--charcoal);
+    }
+
+    .order-eco-note {
+      margin: 0 0 22px;
+      font-size: 0.86rem;
+      color: var(--sage);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="GreenLeaf Goods Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">GreenLeaf Goods</span>
+          <span class="brand-tagline">Everyday Sustainable Essentials</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#shop" class="nav-link">Shop</a>
+        <a href="#impact" class="nav-link">Impact</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+
+        <button type="button" class="cart-trigger" id="cartTriggerBtn" aria-label="Open shopping cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span>Cart</span>
+          <span class="cart-badge" id="cartCountBadge" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="#shop">Shop</a>
+      <a href="#impact">Impact</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+            <span>GreenLeaf Goods &mdash; Everyday Sustainable Essentials</span>
+          </div>
+
+          <h1 class="hero-title" id="heroHeading">Switch to Plastic-Free Living</h1>
+          <p class="hero-subtitle">
+            Thoughtfully crafted everyday essentials made from Moso bamboo, insulated steel, unbleached organic cotton, and upcycled coconut shells — built to replace single-use plastics for good.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#shop" class="btn-primary" id="heroShopBtn">
+              <span>Shop Eco Essentials</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a href="#impact" class="btn-secondary">Explore Our Impact</a>
+          </div>
+
+          <div class="hero-trust">
+            <span class="hero-trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              100% Plastic-Free Packaging
+            </span>
+            <span class="hero-trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Ethically Sourced Materials
+            </span>
+            <span class="hero-trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Carbon-Neutral Shipping
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-art-card">
+            <!-- Botanical Editorial Illustration -->
+            <svg viewBox="0 0 440 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Botanical illustration of sustainable eco-friendly essentials">
+              <defs>
+                <linearGradient id="heroSky" x1="0" y1="0" x2="440" y2="360" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#EAF4EE"/>
+                  <stop offset="100%" stop-color="#D8ECE0"/>
+                </linearGradient>
+                <linearGradient id="archGrad" x1="220" y1="36" x2="220" y2="320" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#F2F7F4"/>
+                </linearGradient>
+              </defs>
+              <rect width="440" height="360" rx="22" fill="url(#heroSky)"/>
+              <!-- Soft botanical backdrop circle & arch -->
+              <circle cx="355" cy="78" r="46" fill="#B7E4C7" opacity="0.5"/>
+              <circle cx="80" cy="290" r="62" fill="#95D5B2" opacity="0.35"/>
+              <path d="M90 324V170C90 98.2 148.2 40 220 40C291.8 40 350 98.2 350 170V324H90Z" fill="url(#archGrad)" stroke="#1B4332" stroke-opacity="0.12" stroke-width="2"/>
+
+              <!-- Left Botanical Leaves -->
+              <path d="M92 260C62 232 52 190 70 148C94 174 108 214 92 260Z" fill="#40916C"/>
+              <path d="M108 286C74 274 52 248 48 214C80 226 102 252 108 286Z" fill="#1B4332"/>
+              <path d="M72 154C83 190 90 226 92 260" stroke="#D8F3DC" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Right Botanical Leaves -->
+              <path d="M342 236C374 214 390 172 376 128C348 152 332 190 342 236Z" fill="#52B788"/>
+              <path d="M332 276C368 266 390 238 394 202C362 214 340 242 332 276Z" fill="#1B4332"/>
+
+              <!-- Minimalist Eco Tote Bag -->
+              <path d="M132 162C132 134 150 116 172 116C194 116 212 134 212 162" stroke="#1B4332" stroke-width="7" stroke-linecap="round"/>
+              <rect x="116" y="160" width="112" height="132" rx="14" fill="#F5EFE2" stroke="#1B4332" stroke-width="3"/>
+              <path d="M172 196C158 196 148 212 152 228C156 244 172 252 172 252C172 252 188 244 192 228C196 212 186 196 172 196Z" fill="#40916C" opacity="0.88"/>
+              <path d="M172 204V250" stroke="#F5EFE2" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Insulated Steel Bottle -->
+              <rect x="246" y="110" width="58" height="182" rx="22" fill="#1B4332"/>
+              <rect x="246" y="256" width="58" height="36" rx="14" fill="#C87A4B"/>
+              <rect x="255" y="92" width="40" height="22" rx="6" fill="#D4A373" stroke="#1B4332" stroke-width="2.5"/>
+              <path d="M265 92V84C265 78.5 269.5 74 275 74C280.5 74 285 78.5 285 84V92" stroke="#1B4332" stroke-width="3.5"/>
+              <rect x="256" y="132" width="7" height="106" rx="3.5" fill="#FFFFFF" opacity="0.18"/>
+
+              <!-- Bamboo Stalks Accent -->
+              <rect x="314" y="150" width="12" height="142" rx="6" fill="#D4A373" stroke="#1B4332" stroke-width="2"/>
+              <line x1="313" y1="196" x2="327" y2="196" stroke="#1B4332" stroke-width="2.2"/>
+              <line x1="313" y1="244" x2="327" y2="244" stroke="#1B4332" stroke-width="2.2"/>
+
+              <!-- Ground Shelf Line -->
+              <line x1="72" y1="292" x2="368" y2="292" stroke="#1B4332" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+
+            <div class="hero-floating-badge">
+              <div class="floating-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/>
+                  <path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.88l1.2-2.06"/>
+                  <path d="m14 16-3 3 3 3"/>
+                  <path d="M15.477 12.89 17 15.5l1.523-2.61"/>
+                  <path d="M18.926 10.67 15.05 4.02a1.825 1.825 0 0 0-3.15 0l-1.97 3.38"/>
+                </svg>
+              </div>
+              <div>
+                <div class="floating-badge-title">Zero Single-Use Plastic</div>
+                <div class="floating-badge-sub">Verified plant-based &amp; reusable craft</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalogue Section -->
+    <section class="section" id="shop" aria-labelledby="shopHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Curated Eco Catalogue</span>
+          <h2 class="section-title" id="shopHeading">Everyday Sustainable Essentials</h2>
+          <p class="section-lead">
+            Six low-waste staples engineered to replace hundreds of disposable items in your kitchen, desk, and daily routine.
+          </p>
+        </div>
+
+        <div class="catalogue-controls">
+          <div class="search-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <label for="productSearch" class="sr-only">Search eco products</label>
+            <input
+              type="search"
+              id="productSearch"
+              class="search-input"
+              placeholder="Search bamboo, bottle, seed paper, tote..."
+              autocomplete="off"
+            />
+            <button type="button" id="searchClearBtn" class="search-clear" aria-label="Clear search">&times;</button>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter products by category">
+            <button type="button" class="filter-pill active" data-category="All" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-category="Bamboo" aria-pressed="false">Bamboo</button>
+            <button type="button" class="filter-pill" data-category="Reusable" aria-pressed="false">Reusable</button>
+            <button type="button" class="filter-pill" data-category="Stationery" aria-pressed="false">Stationery</button>
+            <button type="button" class="filter-pill" data-category="Home" aria-pressed="false">Home</button>
+          </div>
+        </div>
+
+        <div class="catalogue-meta">
+          <span id="resultsStatus" aria-live="polite">Showing 6 of 6 sustainable essentials</span>
+          <span>Prices inclusive of eco-packaging</span>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Sustainability Impact Strip -->
+    <section class="impact-section" id="impact" aria-labelledby="impactHeading">
+      <div class="container">
+        <div class="impact-banner">
+          <div class="impact-top">
+            <span class="section-eyebrow">Measurable Impact</span>
+            <h2 class="section-title" id="impactHeading">Small Swaps. Lasting Planetary Relief.</h2>
+            <p>
+              Every GreenLeaf Goods package leaves our studio in plastic-free honeycomb kraft wraps with verified carbon-neutral ground shipping.
+            </p>
+          </div>
+
+          <div class="impact-grid">
+            <div class="impact-stat-card">
+              <div class="impact-stat-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z"/>
+                  <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                  <path d="M9 9h.01"/>
+                  <path d="M15 9h.01"/>
+                </svg>
+              </div>
+              <div class="impact-stat-value">12,500+</div>
+              <div class="impact-stat-label">Plastic Items Saved</div>
+              <p class="impact-stat-note">Displaced across toothbrushes, PET bottles, carry bags, and kitchen cling wrap by our community.</p>
+            </div>
+
+            <div class="impact-stat-card">
+              <div class="impact-stat-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                  <path d="m3.3 7 8.7 5 8.7-5"/>
+                  <path d="M12 22V12"/>
+                </svg>
+              </div>
+              <div class="impact-stat-value">100%</div>
+              <div class="impact-stat-label">Plastic-Free Packaging</div>
+              <p class="impact-stat-note">Home-compostable kraft tape, soy-based inks, and unbleached corrugated sleeves on every order.</p>
+            </div>
+
+            <div class="impact-stat-card">
+              <div class="impact-stat-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                </svg>
+              </div>
+              <div class="impact-stat-value">Carbon-Neutral</div>
+              <div class="impact-stat-label">Shipping</div>
+              <p class="impact-stat-note">Consolidated regional dispatch routes paired with certified reforestation &amp; clean-energy offsets.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="section" id="reviews" aria-labelledby="reviewsHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Community Voices</span>
+          <h2 class="section-title" id="reviewsHeading">Trusted by Plastic-Free Households</h2>
+          <p class="section-lead">
+            Rated 4.9/5 by verified buyers making everyday low-waste switches across India.
+          </p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-top">
+              <div class="stars" aria-label="5 out of 5 stars">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <span class="verified-pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Verified Buyer
+              </span>
+            </div>
+            <p class="review-quote">
+              &ldquo;The insulated copper-lined steel bottle keeps water icy cold through 10-hour commutes in Pune heat, and the matte forest finish hasn&rsquo;t chipped once. Everything arrived wrapped in paper with zero bubble wrap.&rdquo;
+            </p>
+            <div class="review-product-tag">Purchased: Insulated Copper-Lined Steel Bottle</div>
+            <div class="reviewer">
+              <div class="reviewer-avatar" aria-hidden="true">AR</div>
+              <div>
+                <div class="reviewer-name">Ananya Rao</div>
+                <div class="reviewer-loc">Pune, Maharashtra</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-top">
+              <div class="stars" aria-label="5 out of 5 stars">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <span class="verified-pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Verified Buyer
+              </span>
+            </div>
+            <p class="review-quote">
+              &ldquo;Switched our whole kitchen away from plastic cling wrap using the beeswax food wraps and coconut bowls. The wraps seal bowls tightly with just the warmth of your hands and smell lightly of natural honey.&rdquo;
+            </p>
+            <div class="review-product-tag">Purchased: Reusable Beeswax Food Wraps (Set of 3)</div>
+            <div class="reviewer">
+              <div class="reviewer-avatar" aria-hidden="true">KM</div>
+              <div>
+                <div class="reviewer-name">Kabir Menon</div>
+                <div class="reviewer-loc">Bengaluru, Karnataka</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-top">
+              <div class="stars" aria-label="5 out of 5 stars">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <span class="verified-pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Verified Buyer
+              </span>
+            </div>
+            <p class="review-quote">
+              &ldquo;Bought the seed-paper notebooks and bamboo toothbrush pack as sustainable gifts. The kraft paper feels rich for fountain pens, and my niece actually sprouted basil from the cover strip!&rdquo;
+            </p>
+            <div class="review-product-tag">Purchased: Recycled Kraft Seed-Paper Notebook</div>
+            <div class="reviewer">
+              <div class="reviewer-avatar" aria-hidden="true">SD</div>
+              <div>
+                <div class="reviewer-name">Sneha Deshmukh</div>
+                <div class="reviewer-loc">New Delhi</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer & Newsletter -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+              </svg>
+            </span>
+            <span class="footer-brand-name">GreenLeaf Goods</span>
+          </div>
+          <p class="footer-desc">
+            Everyday Sustainable Essentials designed to replace single-use plastics with durable, biodegradable, and responsibly handcrafted alternatives.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="#shop">Shop All Essentials</a></li>
+            <li><a href="#impact">Our Sustainability Impact</a></li>
+            <li><a href="#reviews">Verified Buyer Reviews</a></li>
+            <li><a href="#top">Back to Top</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Join the Zero-Waste Dispatch</h3>
+          <p class="footer-desc">
+            Receive practical low-waste tips, seasonal craft drops, and plastic-free living notes — never spam.
+          </p>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <label for="newsletterEmail" class="sr-only">Email address</label>
+            <div class="newsletter-row">
+              <input
+                type="email"
+                id="newsletterEmail"
+                class="newsletter-input"
+                placeholder="you@example.com"
+                required
+              />
+              <button type="submit" class="newsletter-btn">Subscribe</button>
+            </div>
+            <p class="newsletter-msg" id="newsletterMsg" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="yearSpan"></span> GreenLeaf Goods &mdash; Everyday Sustainable Essentials.</span>
+        <span>100% Plastic-Free Packaging &bull; Carbon-Neutral Shipping</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Backdrop -->
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+  <!-- Slide-Out Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="cartDrawerTitle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+        </svg>
+        <span>Your Eco Cart (<span id="drawerItemCount">0</span>)</span>
+      </h2>
+      <button type="button" class="icon-close-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="drawer-eco-strip">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+      </svg>
+      <span id="drawerImpactText">100% plastic-free &amp; carbon-neutral shipping included</span>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer">
+      <div class="summary-row">
+        <span>Plastic-Free Shipping</span>
+        <span>FREE</span>
+      </div>
+      <div class="summary-row total">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+      <button type="button" class="checkout-btn" id="checkoutBtn" disabled>Proceed to Checkout</button>
+      <button type="button" class="continue-link-btn" id="continueShoppingBtn">Continue Shopping</button>
+    </div>
+  </aside>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal-wrap" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle" aria-hidden="true">
+    <div class="modal-card">
+      <button type="button" class="icon-close-btn modal-close" id="closeQuickViewBtn" aria-label="Close quick view">&times;</button>
+      <div class="qv-grid" id="quickViewContent"></div>
+    </div>
+  </div>
+
+  <!-- Order Confirmation Modal -->
+  <div class="modal-wrap" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle" aria-hidden="true">
+    <div class="modal-card order-modal-card">
+      <button type="button" class="icon-close-btn modal-close" id="closeOrderModalBtn" aria-label="Close order confirmation">&times;</button>
+      <div class="order-check-circle" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+      <h2 class="order-modal-title" id="orderModalTitle">Order Confirmed!</h2>
+      <p style="margin: 0; color: var(--slate); font-size: 0.94rem;">
+        Thank you for choosing plastic-free living with GreenLeaf Goods.
+      </p>
+      <div class="order-id-pill">
+        <span>Order ID:</span>
+        <span id="generatedOrderId">GLG-000000</span>
+      </div>
+
+      <div class="order-summary-box" id="orderSummaryBox"></div>
+      <p class="order-eco-note" id="orderEcoNote"></p>
+
+      <button type="button" class="btn-primary" id="orderDoneBtn" style="width: 100%;">Continue Shopping</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // Custom high-contrast botanical product SVG illustrations
+      function getProductSVG(id) {
+        switch (id) {
+          case "bamboo-toothbrush":
+            return `
+              <svg viewBox="0 0 260 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="130" cy="100" r="78" fill="#D8EDE0"/>
+                <path d="M56 142C42 126 38 102 48 80C66 94 72 118 56 142Z" fill="#52B788" opacity="0.55"/>
+                <path d="M204 72C220 88 224 114 212 136C194 120 190 96 204 72Z" fill="#40916C" opacity="0.45"/>
+                <!-- 4 Bamboo Toothbrushes -->
+                <g transform="rotate(-14 82 105)">
+                  <rect x="74" y="28" width="14" height="148" rx="7" fill="#DDB87D" stroke="#1B4332" stroke-width="2.2"/>
+                  <rect x="76" y="34" width="10" height="26" rx="3" fill="#1E293B"/>
+                  <line x1="76" y1="42" x2="86" y2="42" stroke="#95D5B2" stroke-width="1.5"/>
+                  <line x1="76" y1="50" x2="86" y2="50" stroke="#95D5B2" stroke-width="1.5"/>
+                  <line x1="74" y1="112" x2="88" y2="112" stroke="#1B4332" stroke-width="1.8"/>
+                </g>
+                <g transform="rotate(-4 114 102)">
+                  <rect x="106" y="24" width="14" height="150" rx="7" fill="#E6C792" stroke="#1B4332" stroke-width="2.2"/>
+                  <rect x="108" y="30" width="10" height="26" rx="3" fill="#40916C"/>
+                  <line x1="108" y1="38" x2="118" y2="38" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <line x1="108" y1="46" x2="118" y2="46" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <line x1="106" y1="110" x2="120" y2="110" stroke="#1B4332" stroke-width="1.8"/>
+                </g>
+                <g transform="rotate(6 146 102)">
+                  <rect x="138" y="24" width="14" height="150" rx="7" fill="#D5AB6D" stroke="#1B4332" stroke-width="2.2"/>
+                  <rect x="140" y="30" width="10" height="26" rx="3" fill="#1B4332"/>
+                  <line x1="140" y1="38" x2="150" y2="38" stroke="#B7E4C7" stroke-width="1.5"/>
+                  <line x1="140" y1="46" x2="150" y2="46" stroke="#B7E4C7" stroke-width="1.5"/>
+                  <line x1="138" y1="114" x2="152" y2="114" stroke="#1B4332" stroke-width="1.8"/>
+                </g>
+                <g transform="rotate(15 178 106)">
+                  <rect x="170" y="30" width="14" height="146" rx="7" fill="#E9CEA0" stroke="#1B4332" stroke-width="2.2"/>
+                  <rect x="172" y="36" width="10" height="26" rx="3" fill="#1E293B"/>
+                  <line x1="172" y1="44" x2="182" y2="44" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <line x1="172" y1="52" x2="182" y2="52" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <line x1="170" y1="118" x2="184" y2="118" stroke="#1B4332" stroke-width="1.8"/>
+                </g>
+                <rect x="86" y="162" width="88" height="20" rx="10" fill="#1B4332"/>
+                <text x="130" y="176" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="sans-serif">PACK OF 4</text>
+              </svg>`;
+
+          case "copper-steel-bottle":
+            return `
+              <svg viewBox="0 0 260 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="130" cy="102" r="76" fill="#D5ECE6"/>
+                <path d="M72 152C52 132 50 100 66 76C86 92 88 126 72 152Z" fill="#40916C" opacity="0.45"/>
+                <path d="M188 148C208 130 212 96 194 72C176 92 174 122 188 148Z" fill="#52B788" opacity="0.5"/>
+                <!-- Handle Loop -->
+                <path d="M120 34V24C120 18.5 124.5 14 130 14C135.5 14 140 18.5 140 24V34" stroke="#1E293B" stroke-width="3.5"/>
+                <!-- Bamboo Cap -->
+                <rect x="109" y="30" width="42" height="20" rx="5" fill="#D8AC75" stroke="#1B4332" stroke-width="2.2"/>
+                <!-- Copper Neck Accent -->
+                <rect x="111" y="48" width="38" height="9" rx="2" fill="#C97A4B" stroke="#1B4332" stroke-width="1.8"/>
+                <!-- Matte Forest Body -->
+                <path d="M100 72C100 62 108 57 113 57H147C152 57 160 62 160 72V165C160 174 153 180 144 180H116C107 180 100 174 100 165V72Z" fill="#1B4332" stroke="#133124" stroke-width="2.2"/>
+                <!-- Copper Base -->
+                <path d="M100 154H160V165C160 174 153 180 144 180H116C107 180 100 174 100 165V154Z" fill="#C97A4B"/>
+                <!-- Highlight & Leaf Emblem -->
+                <rect x="109" y="76" width="6" height="68" rx="3" fill="#FFFFFF" opacity="0.2"/>
+                <path d="M132 104C123 104 118 113 121 122C124 130 132 134 132 134C132 134 140 130 143 122C146 113 141 104 132 104Z" fill="#95D5B2"/>
+                <path d="M132 109V132" stroke="#1B4332" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>`;
+
+          case "seed-paper-notebook":
+            return `
+              <svg viewBox="0 0 260 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="130" cy="100" r="76" fill="#E7ECD9"/>
+                <!-- Notebook Shadow & Pages -->
+                <rect x="78" y="34" width="106" height="140" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+                <!-- Kraft Cover -->
+                <rect x="72" y="28" width="106" height="140" rx="10" fill="#C79E73" stroke="#1B4332" stroke-width="2.4"/>
+                <!-- Spine & Spiral Rings -->
+                <rect x="72" y="28" width="16" height="140" rx="6" fill="#A97E53"/>
+                <circle cx="72" cy="50" r="4.5" fill="#F8F9FA" stroke="#1E293B" stroke-width="2"/>
+                <circle cx="72" cy="74" r="4.5" fill="#F8F9FA" stroke="#1E293B" stroke-width="2"/>
+                <circle cx="72" cy="98" r="4.5" fill="#F8F9FA" stroke="#1E293B" stroke-width="2"/>
+                <circle cx="72" cy="122" r="4.5" fill="#F8F9FA" stroke="#1E293B" stroke-width="2"/>
+                <circle cx="72" cy="146" r="4.5" fill="#F8F9FA" stroke="#1E293B" stroke-width="2"/>
+                <!-- Embedded Seed Flecks -->
+                <ellipse cx="106" cy="54" rx="2.5" ry="1.5" fill="#5C4028"/>
+                <ellipse cx="154" cy="64" rx="2" ry="3" fill="#40916C"/>
+                <ellipse cx="114" cy="142" rx="3" ry="1.6" fill="#5C4028"/>
+                <ellipse cx="156" cy="136" rx="2.5" ry="1.5" fill="#5C4028"/>
+                <!-- Sprouting Seedling Emblem on Cover -->
+                <circle cx="132" cy="96" r="24" fill="#F3EFE6" stroke="#1B4332" stroke-width="1.8"/>
+                <path d="M132 112V88" stroke="#1B4332" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M132 95C121 94 117 85 121 79C128 80 132 87 132 95Z" fill="#40916C"/>
+                <path d="M132 91C142 89 147 80 142 74C135 76 132 83 132 91Z" fill="#1B4332"/>
+                <!-- Wooden Pencil -->
+                <g transform="rotate(14 198 104)">
+                  <rect x="193" y="40" width="10" height="114" rx="2" fill="#E6BE8A" stroke="#1E293B" stroke-width="2"/>
+                  <polygon points="193,154 203,154 198,168" fill="#F5DFC2" stroke="#1E293B" stroke-width="1.8"/>
+                  <polygon points="196.5,163 199.5,163 198,168" fill="#1E293B"/>
+                  <rect x="193" y="34" width="10" height="10" rx="2" fill="#40916C" stroke="#1E293B" stroke-width="1.8"/>
+                </g>
+              </svg>`;
+
+          case "cotton-tote-bag":
+            return `
+              <svg viewBox="0 0 260 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="130" cy="104" r="76" fill="#E3EDE0"/>
+                <path d="M52 146C40 124 44 96 62 78C74 96 72 124 52 146Z" fill="#52B788" opacity="0.45"/>
+                <path d="M208 140C220 120 216 92 198 76C186 94 188 120 208 140Z" fill="#40916C" opacity="0.45"/>
+                <!-- Straps -->
+                <path d="M98 76V46C98 28 112 18 130 18C148 18 162 28 162 46V76" stroke="#1B4332" stroke-width="8" stroke-linecap="round"/>
+                <path d="M98 76V46C98 28 112 18 130 18C148 18 162 28 162 46V76" stroke="#D8CEBA" stroke-width="3" stroke-linecap="round"/>
+                <!-- Tote Body -->
+                <path d="M74 74H186L194 174C194.5 178 191 182 186 182H74C69 182 65.5 178 66 174L74 74Z" fill="#F5EFE2" stroke="#1B4332" stroke-width="2.5"/>
+                <!-- Top Stitch Line -->
+                <line x1="76" y1="86" x2="184" y2="86" stroke="#1B4332" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <!-- Screen-Printed Botanical Motif -->
+                <path d="M130 105C114 105 104 120 108 137C112 152 130 160 130 160C130 160 148 152 152 137C156 120 146 105 130 105Z" fill="#40916C"/>
+                <path d="M130 112V156" stroke="#F5EFE2" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M130 128L142 119" stroke="#F5EFE2" stroke-width="2" stroke-linecap="round"/>
+                <path d="M130 140L117 130" stroke="#F5EFE2" stroke-width="2" stroke-linecap="round"/>
+              </svg>`;
+
+          case "coconut-bowl-set":
+            return `
+              <svg viewBox="0 0 260 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="130" cy="104" r="76" fill="#EFE4D2"/>
+                <path d="M54 114C44 92 52 64 72 52C78 74 72 98 54 114Z" fill="#40916C" opacity="0.5"/>
+                <path d="M206 112C216 90 208 62 188 50C182 72 188 96 206 112Z" fill="#52B788" opacity="0.5"/>
+                <!-- Wooden Spoon -->
+                <g transform="rotate(-24 152 72)">
+                  <rect x="148" y="24" width="8" height="92" rx="4" fill="#BA8552" stroke="#1E293B" stroke-width="2"/>
+                  <ellipse cx="152" cy="126" rx="14" ry="18" fill="#C99663" stroke="#1E293B" stroke-width="2"/>
+                </g>
+                <!-- Back Bowl -->
+                <path d="M108 86H198C198 118 178 138 153 138C128 138 108 118 108 86Z" fill="#5B3A29" stroke="#1E293B" stroke-width="2.2"/>
+                <ellipse cx="153" cy="86" rx="45" ry="11" fill="#E6D2B5" stroke="#8C5D3C" stroke-width="2.5"/>
+                <!-- Front Main Bowl -->
+                <path d="M62 108H176C176 148 150 172 119 172C88 172 62 148 62 108Z" fill="#4A2E1F" stroke="#1E293B" stroke-width="2.4"/>
+                <ellipse cx="119" cy="108" rx="57" ry="14" fill="#EFE0C9" stroke="#9C6B43" stroke-width="3"/>
+                <path d="M84 134C96 148 116 154 134 148" stroke="#8C5D3C" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+              </svg>`;
+
+          case "beeswax-wraps":
+            return `
+              <svg viewBox="0 0 260 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="130" cy="102" r="76" fill="#EFEAD3"/>
+                <!-- Wrap 1 (Back Gold) -->
+                <g transform="rotate(-10 110 92)">
+                  <rect x="58" y="54" width="110" height="86" rx="10" fill="#E6B84C" stroke="#1B4332" stroke-width="2.2"/>
+                  <path d="M84 74L92 69L100 74V84L92 89L84 84V74Z" stroke="#9A6B16" stroke-width="1.6"/>
+                  <path d="M106 74L114 69L122 74V84L114 89L106 84V74Z" stroke="#9A6B16" stroke-width="1.6"/>
+                </g>
+                <!-- Wrap 2 (Middle Forest Botanical) -->
+                <g transform="rotate(4 132 102)">
+                  <rect x="78" y="62" width="112" height="88" rx="10" fill="#1B4332" stroke="#133124" stroke-width="2.2"/>
+                  <path d="M118 88C110 88 106 98 112 106C120 104 122 96 118 88Z" fill="#95D5B2"/>
+                  <path d="M150 96C142 96 138 106 144 114C152 112 154 104 150 96Z" fill="#52B788"/>
+                </g>
+                <!-- Wrap 3 (Front Rolled Sage Wrap with Hemp Twine) -->
+                <rect x="76" y="122" width="118" height="44" rx="22" fill="#40916C" stroke="#1B4332" stroke-width="2.4"/>
+                <ellipse cx="192" cy="144" rx="10" ry="22" fill="#E9F5EE" stroke="#1B4332" stroke-width="2.2"/>
+                <ellipse cx="192" cy="144" rx="5" ry="11" fill="#40916C"/>
+                <!-- Natural Twine Bow -->
+                <rect x="128" y="121" width="9" height="46" rx="2" fill="#C99D6B" stroke="#5C4028" stroke-width="1.6"/>
+                <path d="M132 121C122 108 112 112 116 122C120 124 128 122 132 121Z" fill="#C99D6B" stroke="#5C4028" stroke-width="1.6"/>
+                <path d="M133 121C143 108 153 112 149 122C145 124 137 122 133 121Z" fill="#C99D6B" stroke="#5C4028" stroke-width="1.6"/>
+              </svg>`;
+
+          default:
+            return "";
+        }
+      }
+
+      const PRODUCTS = [
+        {
+          id: "bamboo-toothbrush",
+          name: "Bamboo Toothbrush Set (Pack of 4)",
+          price: 249,
+          category: "Bamboo",
+          impact: "Saves 4 plastic brushes",
+          bgTint: "#EAF4EE",
+          shortDesc: "Ergonomic sustainably harvested Moso bamboo handles with soft BPA-free charcoal & plant-based bristles.",
+          longDesc: "Crafted from fast-growing, naturally antimicrobial Moso bamboo. Each family pack of four features water-resistant smooth handles and ultra-soft bristles gentle on gums. Simply snap off the bristles and compost the handle when it's time to swap.",
+          materials: "100% biodegradable Moso bamboo handle, soft charcoal-infused bristles",
+          care: "Rinse thoroughly and store upright in a dry holder between uses."
+        },
+        {
+          id: "copper-steel-bottle",
+          name: "Insulated Copper-Lined Steel Bottle",
+          price: 699,
+          category: "Reusable",
+          impact: "Replaces 150+ PET bottles",
+          bgTint: "#E7F2EF",
+          shortDesc: "Double-wall vacuum-insulated 304 stainless steel with inner copper thermal lining and leak-proof bamboo cap.",
+          longDesc: "Designed for daily commutes, workouts, and travel. The inner copper-lined vacuum barrier keeps water cold for 24 hours or chai hot for 12 hours without condensation. Zero plastic touches your drink.",
+          materials: "Food-grade 304 stainless steel, copper thermal layer, natural bamboo lid",
+          care: "Hand wash with warm soapy water and bottle brush; not microwave safe."
+        },
+        {
+          id: "seed-paper-notebook",
+          name: "Recycled Kraft Seed-Paper Notebook",
+          price: 199,
+          category: "Stationery",
+          impact: "100% tree-free & plantable",
+          bgTint: "#F2F4EA",
+          shortDesc: "80 unruled pages of post-consumer recycled cotton rag paper paired with a basil & wildflower seed-embedded cover.",
+          longDesc: "Write guilt-free on rich, fountain-pen-friendly tree-free paper made from upcycled textile waste. When you fill the final page, soak and plant the seed-embedded kraft cover in soil to grow fresh herbs and blooms.",
+          materials: "100% recycled cotton paper (100 GSM), basil & marigold seed kraft cover",
+          care: "Plant the cover under 1 cm of moist soil with morning sunlight to sprout."
+        },
+        {
+          id: "cotton-tote-bag",
+          name: "Organic Unbleached Cotton Tote Bag",
+          price: 299,
+          category: "Reusable",
+          impact: "Replaces 500 plastic bags",
+          bgTint: "#EDF3EA",
+          shortDesc: "Heavyweight 280 GSM unbleached organic canvas tote with wide gusset, deep inner pocket, and reinforced straps.",
+          longDesc: "Built to haul farmers' market hauls, laptops, and everyday errands with ease. Woven from raw unbleached GOTS-certified organic cotton without chlorine dyes, and printed with water-based botanical ink.",
+          materials: "280 GSM unbleached organic cotton canvas, water-based soy pigment print",
+          care: "Machine wash cold on gentle cycle and line dry in shade."
+        },
+        {
+          id: "coconut-bowl-set",
+          name: "Handcrafted Coconut Shell Bowl Set",
+          price: 499,
+          category: "Home",
+          impact: "Upcycled natural waste",
+          bgTint: "#F5F0E6",
+          shortDesc: "Set of 2 artisan-polished reclaimed coconut bowls finished in cold-pressed coconut oil with a matching wooden spoon.",
+          longDesc: "Each bowl is salvaged from discarded coconut shells in Kerala, sanded smooth by local craftspeople, and sealed purely with food-safe coconut oil. Perfect for smoothie bowls, salads, snacks, and dresser organization.",
+          materials: "Upcycled mature coconut shells, reclaimed rosewood spoon, virgin coconut oil polish",
+          care: "Hand wash gently in lukewarm water; re-oil lightly every 15 washes."
+        },
+        {
+          id: "beeswax-wraps",
+          name: "Reusable Beeswax Food Wraps (Set of 3)",
+          price: 349,
+          category: "Home",
+          impact: "Zero single-use cling film",
+          bgTint: "#F4F2E5",
+          shortDesc: "Washable organic cotton wraps infused with pure beeswax, tree resin, and jojoba oil in Small, Medium & Large sizes.",
+          longDesc: "Replace disposable plastic cling film across bowls, cut fruit, bread, and sandwiches. Warm the wrap between your palms for a few seconds to create a breathable, naturally antibacterial seal that holds its shape in the fridge.",
+          materials: "Organic cotton, ethically harvested beeswax, pine rosin, cold-pressed jojoba oil",
+          care: "Rinse with cool water and mild soap; air dry away from direct heat or ovens."
+        }
+      ];
+
+      // Safe localStorage persistence
+      const STORAGE_KEY = "greenleaf_cart_v1";
+
+      function loadCart() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter(
+            (item) => item && typeof item.id === "string" && Number.isInteger(item.qty) && item.qty > 0 && PRODUCTS.some((p) => p.id === item.id)
+          );
+        } catch {
+          return [];
+        }
+      }
+
+      function saveCart(cart) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+        } catch {
+          // Ignore storage restrictions
+        }
+      }
+
+      const state = {
+        search: "",
+        category: "All",
+        cart: loadCart(),
+        quickViewId: null,
+        isCartOpen: false,
+        orderData: null
+      };
+
+      // DOM elements
+      const els = {
+        siteHeader: document.getElementById("siteHeader"),
+        mobileMenuBtn: document.getElementById("mobileMenuBtn"),
+        mobileNav: document.getElementById("mobileNav"),
+        cartTriggerBtn: document.getElementById("cartTriggerBtn"),
+        cartCountBadge: document.getElementById("cartCountBadge"),
+        productSearch: document.getElementById("productSearch"),
+        searchClearBtn: document.getElementById("searchClearBtn"),
+        filterPills: document.querySelectorAll(".filter-pill"),
+        resultsStatus: document.getElementById("resultsStatus"),
+        productGrid: document.getElementById("productGrid"),
+        backdrop: document.getElementById("backdrop"),
+        cartDrawer: document.getElementById("cartDrawer"),
+        closeCartBtn: document.getElementById("closeCartBtn"),
+        drawerItemCount: document.getElementById("drawerItemCount"),
+        drawerImpactText: document.getElementById("drawerImpactText"),
+        cartItemsContainer: document.getElementById("cartItemsContainer"),
+        cartSubtotal: document.getElementById("cartSubtotal"),
+        checkoutBtn: document.getElementById("checkoutBtn"),
+        continueShoppingBtn: document.getElementById("continueShoppingBtn"),
+        quickViewModal: document.getElementById("quickViewModal"),
+        closeQuickViewBtn: document.getElementById("closeQuickViewBtn"),
+        quickViewContent: document.getElementById("quickViewContent"),
+        orderModal: document.getElementById("orderModal"),
+        closeOrderModalBtn: document.getElementById("closeOrderModalBtn"),
+        generatedOrderId: document.getElementById("generatedOrderId"),
+        orderSummaryBox: document.getElementById("orderSummaryBox"),
+        orderEcoNote: document.getElementById("orderEcoNote"),
+        orderDoneBtn: document.getElementById("orderDoneBtn"),
+        newsletterForm: document.getElementById("newsletterForm"),
+        newsletterEmail: document.getElementById("newsletterEmail"),
+        newsletterMsg: document.getElementById("newsletterMsg"),
+        yearSpan: document.getElementById("yearSpan")
+      };
+
+      els.yearSpan.textContent = String(new Date().getFullYear());
+
+      function formatINR(num) {
+        return "₹" + Number(num).toLocaleString("en-IN");
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function getFilteredProducts() {
+        const q = state.search.trim().toLowerCase();
+        return PRODUCTS.filter((p) => {
+          const matchesCat = state.category === "All" || p.category === state.category;
+          if (!matchesCat) return false;
+          if (!q) return true;
+          return (
+            p.name.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q) ||
+            p.impact.toLowerCase().includes(q) ||
+            p.shortDesc.toLowerCase().includes(q)
+          );
+        });
+      }
+
+      function renderCatalogue() {
+        const items = getFilteredProducts();
+        els.resultsStatus.textContent = `Showing ${items.length} of ${PRODUCTS.length} sustainable essentials`;
+
+        if (items.length === 0) {
+          els.productGrid.innerHTML = `
+            <div class="empty-state">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#40916C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+              </svg>
+              <h3>No matching essentials found</h3>
+              <p>Try clearing your search or switching back to all sustainable categories.</p>
+              <button type="button" class="btn-secondary" id="resetFiltersBtn">Show All 6 Products</button>
+            </div>
+          `;
+          return;
+        }
+
+        els.productGrid.innerHTML = items
+          .map(
+            (p) => `
+          <article class="product-card" data-product-id="${p.id}">
+            <div class="product-visual-wrap" style="background-color: ${p.bgTint};" data-quick-view="${p.id}">
+              <span class="category-chip">${escapeHtml(p.category)}</span>
+              ${getProductSVG(p.id)}
+              <button type="button" class="quick-view-pill" data-quick-view="${p.id}" aria-label="Quick view ${escapeHtml(p.name)}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                Quick View
+              </button>
+            </div>
+
+            <div class="product-body">
+              <span class="impact-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                </svg>
+                ${escapeHtml(p.impact)}
+              </span>
+
+              <h3 class="product-title"><button type="button" class="product-title-btn" data-quick-view="${p.id}">${escapeHtml(p.name)}</button></h3>
+              <p class="product-desc">${escapeHtml(p.shortDesc)}</p>
+
+              <div class="product-footer">
+                <span class="product-price">${formatINR(p.price)}</span>
+                <button type="button" class="add-cart-btn" data-add-cart="${p.id}">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+        `
+          )
+          .join("");
+      }
+
+      function getCartDetails() {
+        let totalQty = 0;
+        let subtotal = 0;
+        const enriched = state.cart
+          .map((item) => {
+            const product = PRODUCTS.find((p) => p.id === item.id);
+            if (!product) return null;
+            const lineTotal = product.price * item.qty;
+            totalQty += item.qty;
+            subtotal += lineTotal;
+            return { ...product, qty: item.qty, lineTotal };
+          })
+          .filter(Boolean);
+        return { items: enriched, totalQty, subtotal };
+      }
+
+      function renderCart() {
+        const { items, totalQty, subtotal } = getCartDetails();
+        els.cartCountBadge.textContent = String(totalQty);
+        els.drawerItemCount.textContent = String(totalQty);
+        els.cartSubtotal.textContent = formatINR(subtotal);
+        els.checkoutBtn.disabled = items.length === 0;
+
+        if (items.length === 0) {
+          els.drawerImpactText.textContent = "100% plastic-free & carbon-neutral shipping included";
+          els.cartItemsContainer.innerHTML = `
+            <div class="cart-empty">
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#40916C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;">
+                <circle cx="9" cy="21" r="1" />
+                <circle cx="20" cy="21" r="1" />
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+              </svg>
+              <h4>Your eco cart is empty</h4>
+              <p>Add plastic-free essentials from our catalogue to start building a lower-waste routine.</p>
+              <button type="button" class="btn-secondary" id="emptyShopBtn">Browse Eco Essentials</button>
+            </div>
+          `;
+          return;
+        }
+
+        els.drawerImpactText.textContent = `${totalQty} plastic-free item${totalQty > 1 ? "s" : ""} • Zero single-use packaging`;
+
+        els.cartItemsContainer.innerHTML = items
+          .map(
+            (item) => `
+          <div class="cart-item">
+            <div class="cart-item-thumb" style="background-color: ${item.bgTint};">
+              ${getProductSVG(item.id)}
+            </div>
+            <div class="cart-item-details">
+              <div class="cart-item-top">
+                <h4 class="cart-item-title">${escapeHtml(item.name)}</h4>
+                <button type="button" class="cart-remove-btn" data-cart-remove="${item.id}" aria-label="Remove ${escapeHtml(item.name)}">Remove</button>
+              </div>
+              <div class="cart-item-impact">${escapeHtml(item.impact)}</div>
+              <div class="cart-item-bottom">
+                <div class="qty-stepper" aria-label="Quantity controls for ${escapeHtml(item.name)}">
+                  <button type="button" class="qty-btn" data-cart-dec="${item.id}" aria-label="Decrease quantity">&minus;</button>
+                  <span class="qty-val">${item.qty}</span>
+                  <button type="button" class="qty-btn" data-cart-inc="${item.id}" aria-label="Increase quantity">+</button>
+                </div>
+                <span class="cart-item-price">${formatINR(item.lineTotal)}</span>
+              </div>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      function bumpBadge() {
+        els.cartCountBadge.classList.remove("bump");
+        void els.cartCountBadge.offsetWidth;
+        els.cartCountBadge.classList.add("bump");
+        setTimeout(() => els.cartCountBadge.classList.remove("bump"), 280);
+      }
+
+      function addToCart(productId, qty = 1, openDrawer = true) {
+        const existing = state.cart.find((c) => c.id === productId);
+        if (existing) {
+          existing.qty += qty;
+        } else {
+          state.cart.push({ id: productId, qty });
+        }
+        saveCart(state.cart);
+        renderCart();
+        bumpBadge();
+        if (openDrawer) {
+          openCartDrawer();
+        }
+      }
+
+      function updateCartQty(productId, delta) {
+        const idx = state.cart.findIndex((c) => c.id === productId);
+        if (idx === -1) return;
+        const nextQty = state.cart[idx].qty + delta;
+        if (nextQty <= 0) {
+          state.cart.splice(idx, 1);
+        } else {
+          state.cart[idx].qty = nextQty;
+        }
+        saveCart(state.cart);
+        renderCart();
+      }
+
+      function removeCartItem(productId) {
+        state.cart = state.cart.filter((c) => c.id !== productId);
+        saveCart(state.cart);
+        renderCart();
+      }
+
+      function syncBackdropAndScrollLock() {
+        const anyOpen = state.isCartOpen || Boolean(state.quickViewId) || Boolean(state.orderData);
+        els.backdrop.classList.toggle("open", anyOpen);
+        els.backdrop.setAttribute("aria-hidden", String(!anyOpen));
+        document.body.style.overflow = anyOpen ? "hidden" : "";
+      }
+
+      function openCartDrawer() {
+        state.quickViewId = null;
+        els.quickViewModal.classList.remove("open");
+        els.quickViewModal.setAttribute("aria-hidden", "true");
+        state.isCartOpen = true;
+        els.cartDrawer.classList.add("open");
+        els.cartDrawer.setAttribute("aria-hidden", "false");
+        syncBackdropAndScrollLock();
+        els.closeCartBtn.focus();
+      }
+
+      function closeCartDrawer() {
+        state.isCartOpen = false;
+        els.cartDrawer.classList.remove("open");
+        els.cartDrawer.setAttribute("aria-hidden", "true");
+        syncBackdropAndScrollLock();
+      }
+
+      function openQuickView(productId) {
+        const product = PRODUCTS.find((p) => p.id === productId);
+        if (!product) return;
+        state.quickViewId = productId;
+        let qvQty = 1;
+
+        els.quickViewContent.innerHTML = `
+          <div class="qv-visual" style="background-color: ${product.bgTint};">
+            ${getProductSVG(product.id)}
+          </div>
+          <div class="qv-content">
+            <span class="qv-category">${escapeHtml(product.category)}</span>
+            <h2 class="qv-title" id="qvTitle">${escapeHtml(product.name)}</h2>
+            <span class="impact-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+              </svg>
+              Impact: ${escapeHtml(product.impact)}
+            </span>
+            <div class="qv-price">${formatINR(product.price)}</div>
+            <p class="qv-desc">${escapeHtml(product.longDesc)}</p>
+            <div class="qv-specs">
+              <div><strong>Materials:</strong> ${escapeHtml(product.materials)}</div>
+              <div><strong>Care:</strong> ${escapeHtml(product.care)}</div>
+            </div>
+            <div class="qv-actions">
+              <div class="qty-stepper" aria-label="Quantity selector">
+                <button type="button" class="qty-btn" id="qvDecBtn" aria-label="Decrease quantity">&minus;</button>
+                <span class="qty-val" id="qvQtyVal">1</span>
+                <button type="button" class="qty-btn" id="qvIncBtn" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" class="btn-primary" id="qvAddBtn" style="flex: 1;">
+                Add to Cart &mdash; ${formatINR(product.price)}
+              </button>
+            </div>
+          </div>
+        `;
+
+        const qvDecBtn = document.getElementById("qvDecBtn");
+        const qvIncBtn = document.getElementById("qvIncBtn");
+        const qvQtyVal = document.getElementById("qvQtyVal");
+        const qvAddBtn = document.getElementById("qvAddBtn");
+
+        const syncQvQty = () => {
+          qvQtyVal.textContent = String(qvQty);
+          qvAddBtn.innerHTML = `Add to Cart &mdash; ${formatINR(product.price * qvQty)}`;
+        };
+
+        qvDecBtn.addEventListener("click", () => {
+          if (qvQty > 1) {
+            qvQty -= 1;
+            syncQvQty();
+          }
+        });
+
+        qvIncBtn.addEventListener("click", () => {
+          qvQty += 1;
+          syncQvQty();
+        });
+
+        qvAddBtn.addEventListener("click", () => {
+          addToCart(product.id, qvQty, true);
+        });
+
+        els.quickViewModal.classList.add("open");
+        els.quickViewModal.setAttribute("aria-hidden", "false");
+        syncBackdropAndScrollLock();
+        els.closeQuickViewBtn.focus();
+      }
+
+      function closeQuickView() {
+        state.quickViewId = null;
+        els.quickViewModal.classList.remove("open");
+        els.quickViewModal.setAttribute("aria-hidden", "true");
+        syncBackdropAndScrollLock();
+      }
+
+      function generateOrderId() {
+        const randNum = Math.floor(100000 + Math.random() * 900000);
+        return `GLG-${randNum}`;
+      }
+
+      function openOrderConfirmation() {
+        const { items, totalQty, subtotal } = getCartDetails();
+        if (items.length === 0) return;
+
+        const orderId = generateOrderId();
+        state.orderData = { orderId, items, totalQty, subtotal };
+
+        els.generatedOrderId.textContent = orderId;
+        els.orderSummaryBox.innerHTML = `
+          <ul class="order-summary-items">
+            ${items
+              .map(
+                (i) => `
+              <li>
+                <span>${escapeHtml(i.name)} &times; ${i.qty}</span>
+                <strong>${formatINR(i.lineTotal)}</strong>
+              </li>
+            `
+              )
+              .join("")}
+          </ul>
+          <div style="display:flex; justify-content:space-between; color:var(--slate); margin-bottom:4px;">
+            <span>Shipping (Carbon-Neutral)</span>
+            <span>FREE</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-weight:800; color:var(--forest); font-size:1rem;">
+            <span>Total Paid</span>
+            <span>${formatINR(subtotal)}</span>
+          </div>
+        `;
+
+        els.orderEcoNote.textContent = `Packed plastic-free! Eco impact: ${items.map((i) => i.impact).join(" • ")}.`;
+
+        // Clear cart and close drawer
+        state.cart = [];
+        saveCart(state.cart);
+        renderCart();
+        state.isCartOpen = false;
+        els.cartDrawer.classList.remove("open");
+        els.cartDrawer.setAttribute("aria-hidden", "true");
+
+        els.orderModal.classList.add("open");
+        els.orderModal.setAttribute("aria-hidden", "false");
+        syncBackdropAndScrollLock();
+        els.orderDoneBtn.focus();
+      }
+
+      function closeOrderModal() {
+        state.orderData = null;
+        els.orderModal.classList.remove("open");
+        els.orderModal.setAttribute("aria-hidden", "true");
+        syncBackdropAndScrollLock();
+      }
+
+      function closeAllOverlays() {
+        closeCartDrawer();
+        closeQuickView();
+        closeOrderModal();
+      }
+
+      // Event Listeners
+      window.addEventListener("scroll", () => {
+        els.siteHeader.classList.toggle("scrolled", window.scrollY > 10);
+      }, { passive: true });
+
+      els.mobileMenuBtn.addEventListener("click", () => {
+        const isOpen = els.mobileNav.classList.toggle("open");
+        els.mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      els.mobileNav.addEventListener("click", (e) => {
+        if (e.target.tagName === "A") {
+          els.mobileNav.classList.remove("open");
+          els.mobileMenuBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      els.productSearch.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        els.searchClearBtn.classList.toggle("visible", state.search.length > 0);
+        renderCatalogue();
+      });
+
+      els.searchClearBtn.addEventListener("click", () => {
+        state.search = "";
+        els.productSearch.value = "";
+        els.searchClearBtn.classList.remove("visible");
+        renderCatalogue();
+        els.productSearch.focus();
+      });
+
+      els.filterPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          state.category = pill.dataset.category;
+          els.filterPills.forEach((p) => {
+            const active = p === pill;
+            p.classList.toggle("active", active);
+            p.setAttribute("aria-pressed", String(active));
+          });
+          renderCatalogue();
+        });
+      });
+
+      els.productGrid.addEventListener("click", (e) => {
+        const resetBtn = e.target.closest("#resetFiltersBtn");
+        if (resetBtn) {
+          state.search = "";
+          state.category = "All";
+          els.productSearch.value = "";
+          els.searchClearBtn.classList.remove("visible");
+          els.filterPills.forEach((p) => {
+            const active = p.dataset.category === "All";
+            p.classList.toggle("active", active);
+            p.setAttribute("aria-pressed", String(active));
+          });
+          renderCatalogue();
+          return;
+        }
+
+        const addBtn = e.target.closest("[data-add-cart]");
+        if (addBtn) {
+          addToCart(addBtn.dataset.addCart, 1, true);
+          return;
+        }
+
+        const qvTrigger = e.target.closest("[data-quick-view]");
+        if (qvTrigger) {
+          openQuickView(qvTrigger.dataset.quickView);
+        }
+      });
+
+      els.cartTriggerBtn.addEventListener("click", openCartDrawer);
+      els.closeCartBtn.addEventListener("click", closeCartDrawer);
+      els.continueShoppingBtn.addEventListener("click", closeCartDrawer);
+
+      els.cartItemsContainer.addEventListener("click", (e) => {
+        const emptyBtn = e.target.closest("#emptyShopBtn");
+        if (emptyBtn) {
+          closeCartDrawer();
+          document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+
+        const incBtn = e.target.closest("[data-cart-inc]");
+        if (incBtn) {
+          updateCartQty(incBtn.dataset.cartInc, 1);
+          return;
+        }
+
+        const decBtn = e.target.closest("[data-cart-dec]");
+        if (decBtn) {
+          updateCartQty(decBtn.dataset.cartDec, -1);
+          return;
+        }
+
+        const removeBtn = e.target.closest("[data-cart-remove]");
+        if (removeBtn) {
+          removeCartItem(removeBtn.dataset.cartRemove);
+        }
+      });
+
+      els.checkoutBtn.addEventListener("click", openOrderConfirmation);
+      els.closeQuickViewBtn.addEventListener("click", closeQuickView);
+      els.closeOrderModalBtn.addEventListener("click", closeOrderModal);
+      els.orderDoneBtn.addEventListener("click", closeOrderModal);
+      els.backdrop.addEventListener("click", closeAllOverlays);
+
+      // Clicking modal wrapper outside modal-card closes modal
+      els.quickViewModal.addEventListener("click", (e) => {
+        if (e.target === els.quickViewModal) closeQuickView();
+      });
+
+      els.orderModal.addEventListener("click", (e) => {
+        if (e.target === els.orderModal) closeOrderModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeAllOverlays();
+        }
+      });
+
+      // Newsletter signup
+      els.newsletterForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = els.newsletterEmail.value.trim();
+        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        if (!valid) {
+          els.newsletterMsg.classList.add("error");
+          els.newsletterMsg.textContent = "Please enter a valid email address.";
+          els.newsletterEmail.focus();
+          return;
+        }
+        els.newsletterMsg.classList.remove("error");
+        els.newsletterMsg.textContent = `Welcome aboard! Check ${email} for plastic-free tips & 10% off code LEAF10.`;
+        els.newsletterEmail.value = "";
+      });
+
+      // Initial render
+      renderCatalogue();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
