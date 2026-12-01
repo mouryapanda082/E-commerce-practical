@@ -90,6 +90,43 @@
       padding: 0 24px;
     }
 
+    /* Top Promotional Announcement Bar */
+    .promo-bar {
+      background: #132A1F;
+      color: #E8F3EC;
+      font-size: 0.82rem;
+      padding: 8px 16px;
+      text-align: center;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .promo-code-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(149, 213, 178, 0.16);
+      color: #B7E4C7;
+      border: 1px dashed rgba(183, 228, 199, 0.45);
+      border-radius: var(--radius-pill);
+      padding: 2px 10px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .promo-code-chip:hover {
+      background: var(--sage);
+      color: #fff;
+      border-style: solid;
+    }
+
     /* Sticky Header */
     .site-header {
       position: sticky;
@@ -210,6 +247,48 @@
       display: flex;
       align-items: center;
       gap: 10px;
+    }
+
+    .account-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      color: var(--forest);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .account-trigger:hover {
+      background: var(--sage-pale);
+      border-color: var(--sage);
+      transform: translateY(-1px);
+    }
+
+    .account-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sage-light);
+      display: none;
+    }
+
+    .account-trigger.signed-in .account-dot {
+      display: inline-block;
+    }
+
+    @media (max-width: 480px) {
+      .account-trigger span.account-label {
+        display: none;
+      }
+      .account-trigger {
+        padding: 9px 11px;
+      }
     }
 
     .cart-trigger {
@@ -1122,6 +1201,113 @@
       color: var(--muted);
     }
 
+    /* Eco-Blog / Journal Section */
+    .blog-section {
+      background: var(--cream-warm);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .blog-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .blog-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(64, 145, 108, 0.35);
+    }
+
+    .blog-thumb {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .blog-thumb svg {
+      width: 76px;
+      height: 58px;
+      flex-shrink: 0;
+    }
+
+    .blog-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sage);
+    }
+
+    .blog-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      line-height: 1.32;
+      color: var(--forest);
+    }
+
+    .blog-excerpt {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--slate);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .blog-read-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      background: none;
+      border: none;
+      padding: 4px 0;
+      color: var(--forest);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color var(--transition), gap var(--transition);
+    }
+
+    .blog-read-btn:hover {
+      color: var(--sage);
+      gap: 9px;
+    }
+
     /* Footer */
     .site-footer {
       background: #132A1F;
@@ -1516,12 +1702,92 @@
     }
 
     .drawer-footer {
-      padding: 20px 24px 24px;
+      padding: 18px 24px 22px;
       border-top: 1px solid var(--border);
       background: var(--surface);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .promo-box {
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .promo-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .promo-input {
+      flex: 1;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      background: var(--cream);
+      color: var(--charcoal);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+    }
+
+    .promo-input::placeholder {
+      text-transform: none;
+    }
+
+    .promo-input:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--sage);
+    }
+
+    .promo-apply-btn {
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--forest);
+      background: var(--sage-pale);
+      color: var(--forest);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .promo-apply-btn:hover {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .promo-feedback {
+      margin: 6px 0 0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 18px;
+    }
+
+    .promo-feedback.error {
+      color: #B91C1C;
+    }
+
+    .promo-remove-btn {
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+    }
+
+    .summary-row.discount {
+      color: var(--sage);
+      font-weight: 700;
     }
 
     .summary-row {
@@ -1782,9 +2048,292 @@
       color: var(--sage);
       font-weight: 600;
     }
+
+    /* Account Modal & Order History */
+    .account-modal-card {
+      max-width: 600px;
+      padding: 32px 28px 28px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      background: var(--cream);
+      border: 1px solid var(--border);
+      margin: 18px 0 20px;
+    }
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      color: var(--slate);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .auth-tab.active {
+      background: var(--forest);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(27, 67, 50, 0.2);
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .form-field input {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--cream);
+      color: var(--charcoal);
+      font-size: 0.94rem;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .form-field input:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--sage);
+    }
+
+    .form-error {
+      min-height: 18px;
+      font-size: 0.84rem;
+      color: #B91C1C;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .demo-account-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--slate);
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 18px;
+      background: linear-gradient(135deg, #EEF5F0 0%, #E3EFE7 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin: 14px 0 18px;
+    }
+
+    .profile-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .profile-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .profile-stat {
+      background: var(--cream);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .profile-stat strong {
+      display: block;
+      font-size: 1.12rem;
+      color: var(--forest);
+    }
+
+    .profile-stat span {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .order-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .history-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .history-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--forest);
+    }
+
+    .history-status {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--forest);
+      background: var(--sage-pale);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .history-items {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 0.85rem;
+      color: var(--slate);
+    }
+
+    .history-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+    }
+
+    .reorder-btn {
+      border: 1px solid var(--forest);
+      background: var(--surface);
+      color: var(--forest);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .reorder-btn:hover {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    /* Eco-Blog Article Reader Modal */
+    .article-modal-card {
+      max-width: 660px;
+      padding: 0;
+      overflow-y: auto;
+    }
+
+    .article-hero {
+      padding: 28px 32px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .article-body {
+      padding: 26px 32px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .article-body p {
+      margin: 0;
+      color: var(--slate);
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    .article-tips {
+      background: var(--sage-pale);
+      border: 1px solid rgba(64, 145, 108, 0.22);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    .article-tips h4 {
+      margin: 0 0 8px;
+      color: var(--forest);
+      font-size: 0.94rem;
+    }
+
+    .article-tips ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--charcoal);
+      font-size: 0.89rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
   </style>
 </head>
 <body>
+  <!-- Promotional Discount Banner -->
+  <div class="promo-bar" role="region" aria-label="Store promotion">
+    <span>Plastic-Free Welcome Offer: Get <strong>10% off</strong> your eco order with code</span>
+    <button type="button" class="promo-code-chip" id="bannerPromoBtn" title="Apply GREEN10 to cart">GREEN10 &bull; Apply</button>
+    <span>&bull; Carbon-neutral shipping included</span>
+  </div>
+
   <!-- Sticky Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -1805,6 +2354,7 @@
         <a href="#shop" class="nav-link">Shop</a>
         <a href="#impact" class="nav-link">Impact</a>
         <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#eco-blog" class="nav-link">Eco Blog</a>
       </nav>
 
       <div class="header-actions">
@@ -1814,6 +2364,15 @@
             <line x1="4" y1="12" x2="20" y2="12" />
             <line x1="4" y1="17" x2="20" y2="17" />
           </svg>
+        </button>
+
+        <button type="button" class="account-trigger" id="accountTriggerBtn" aria-label="Open customer account">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span class="account-dot" aria-hidden="true"></span>
+          <span class="account-label" id="accountBtnLabel">Account</span>
         </button>
 
         <button type="button" class="cart-trigger" id="cartTriggerBtn" aria-label="Open shopping cart">
@@ -1832,6 +2391,7 @@
       <a href="#shop">Shop</a>
       <a href="#impact">Impact</a>
       <a href="#reviews">Reviews</a>
+      <a href="#eco-blog">Eco Blog</a>
     </nav>
   </header>
 
@@ -2148,6 +2708,21 @@
         </div>
       </div>
     </section>
+
+    <!-- Eco-Blog / Sustainability Tips Section -->
+    <section class="section blog-section" id="eco-blog" aria-labelledby="blogHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Eco-Living Journal</span>
+          <h2 class="section-title" id="blogHeading">Sustainability Tips &amp; Guides</h2>
+          <p class="section-lead">
+            Practical, science-backed steps to care for natural materials and steadily eliminate single-use plastics at home.
+          </p>
+        </div>
+
+        <div class="blog-grid" id="blogGrid"></div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer & Newsletter -->
@@ -2175,6 +2750,7 @@
             <li><a href="#shop">Shop All Essentials</a></li>
             <li><a href="#impact">Our Sustainability Impact</a></li>
             <li><a href="#reviews">Verified Buyer Reviews</a></li>
+            <li><a href="#eco-blog">Eco-Living Blog &amp; Tips</a></li>
             <li><a href="#top">Back to Top</a></li>
           </ul>
         </div>
@@ -2236,13 +2812,36 @@
     <div class="drawer-body" id="cartItemsContainer"></div>
 
     <div class="drawer-footer">
+      <div class="promo-box">
+        <form class="promo-form" id="promoForm" novalidate>
+          <label for="promoCodeInput" class="sr-only">Promo code</label>
+          <input
+            type="text"
+            id="promoCodeInput"
+            class="promo-input"
+            placeholder="Promo code (try GREEN10)"
+            autocomplete="off"
+          />
+          <button type="submit" class="promo-apply-btn" id="applyPromoBtn">Apply</button>
+        </form>
+        <div class="promo-feedback" id="promoFeedback" aria-live="polite"></div>
+      </div>
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+      <div class="summary-row discount" id="discountRow" style="display: none;">
+        <span id="discountLabel">Promo (GREEN10)</span>
+        <span id="cartDiscount">-₹0</span>
+      </div>
       <div class="summary-row">
         <span>Plastic-Free Shipping</span>
         <span>FREE</span>
       </div>
       <div class="summary-row total">
-        <span>Subtotal</span>
-        <span id="cartSubtotal">₹0</span>
+        <span>Total</span>
+        <span id="cartFinalTotal">₹0</span>
       </div>
       <button type="button" class="checkout-btn" id="checkoutBtn" disabled>Proceed to Checkout</button>
       <button type="button" class="continue-link-btn" id="continueShoppingBtn">Continue Shopping</button>
@@ -2278,7 +2877,26 @@
       <div class="order-summary-box" id="orderSummaryBox"></div>
       <p class="order-eco-note" id="orderEcoNote"></p>
 
-      <button type="button" class="btn-primary" id="orderDoneBtn" style="width: 100%;">Continue Shopping</button>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button type="button" class="btn-primary" id="orderDoneBtn" style="width: 100%;">Continue Shopping</button>
+        <button type="button" class="btn-secondary" id="viewOrderHistoryBtn" style="width: 100%;">View Order History in Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Account Modal (Sign In / Register / Profile & Order History) -->
+  <div class="modal-wrap" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle" aria-hidden="true">
+    <div class="modal-card account-modal-card">
+      <button type="button" class="icon-close-btn modal-close" id="closeAccountModalBtn" aria-label="Close customer account">&times;</button>
+      <div id="accountModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Eco-Blog Article Reader Modal -->
+  <div class="modal-wrap" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle" aria-hidden="true">
+    <div class="modal-card article-modal-card">
+      <button type="button" class="icon-close-btn modal-close" id="closeArticleModalBtn" aria-label="Close article">&times;</button>
+      <div id="articleModalContent"></div>
     </div>
   </div>
 
@@ -2530,45 +3148,209 @@
         }
       ];
 
+      const PROMO_CODES = {
+        GREEN10: { rate: 0.1, label: "10% off welcome promo" },
+        LEAF10: { rate: 0.1, label: "10% off newsletter promo" }
+      };
+
+      const BLOG_POSTS = [
+        {
+          id: "plastic-free-swaps",
+          category: "Zero-Waste Guide",
+          readTime: "4 min read",
+          bgTint: "#EAF4EE",
+          featuredProductId: "bamboo-toothbrush",
+          title: "5 Easy Swaps to Cut Single-Use Plastic in Your Bathroom & Kitchen",
+          excerpt: "Start with high-frequency disposables — toothbrushes, bottled water, and cling film — without overhauling your entire routine overnight.",
+          paragraphs: [
+            "Going plastic-free does not mean throwing away everything you already own. The highest-impact place to start is replacing single-use items at the exact moment they run out.",
+            "Swap plastic toothbrushes for compostable Moso bamboo handles, carry a copper-lined insulated steel bottle for commutes, and keep a heavyweight organic cotton tote tucked inside your backpack so market runs never rely on disposable carry bags."
+          ],
+          tips: [
+            "Replace disposables one-by-one as they wear out instead of buying everything at once.",
+            "Before composting a bamboo toothbrush, snap off the bristles with pliers.",
+            "Keep a folded cotton tote by your front door or scooter glovebox so you never forget it."
+          ]
+        },
+        {
+          id: "beeswax-wrap-care",
+          category: "Kitchen Swaps",
+          readTime: "3 min read",
+          bgTint: "#F4F2E5",
+          featuredProductId: "beeswax-wraps",
+          title: "How Beeswax Food Wraps Work (and How to Make Them Last a Full Year)",
+          excerpt: "Learn the simple cold-water rinse routine and hand-warmth sealing trick that replaces rolls of single-use cling film.",
+          paragraphs: [
+            "Beeswax wraps combine organic cotton with natural beeswax, pine resin, and cold-pressed jojoba oil. The resin creates natural tackiness while beeswax adds breathable water resistance that keeps herbs, cut fruit, and leftovers fresher longer.",
+            "Warmth from your palms softens the wax for 3 to 5 seconds so the wrap molds securely around bowls or halved citrus. Once placed in the refrigerator, the wax firms back up to lock in the seal."
+          ],
+          tips: [
+            "Always wash wraps in cool or cold water with mild dish soap — hot water melts the wax.",
+            "Air dry flat on a dish rack away from stoves, ovens, or direct sunlight.",
+            "Avoid wrapping raw meat or piping hot dishes directly."
+          ]
+        },
+        {
+          id: "seed-paper-planting",
+          category: "Mindful Stationery",
+          readTime: "5 min read",
+          bgTint: "#F2F4EA",
+          featuredProductId: "seed-paper-notebook",
+          title: "From Notebook Cover to Kitchen Herbs: How Plantable Seed-Paper Sprouts",
+          excerpt: "Discover how recycled cotton-rag paper and embedded basil seeds turn finished journals into living windowsill greens.",
+          paragraphs: [
+            "Unlike conventional pulp notebooks that fell virgin trees and rely on chlorine bleaches, tree-free seed paper is pressed by hand from upcycled cotton textile offcuts. Viable seeds are pressed into the wet pulp before slow shade drying.",
+            "Once you fill the last page of your journal, tear the kraft seed cover into small strips, soak them overnight, and tuck them beneath a thin layer of moist potting soil."
+          ],
+          tips: [
+            "Soak the seed cover in room-temperature water for 4 to 6 hours before planting.",
+            "Cover lightly with 5 mm to 1 cm of loose soil and mist daily without waterlogging.",
+            "Place on a bright morning windowsill — sprouts typically appear within 7 to 12 days."
+          ]
+        }
+      ];
+
       // Safe localStorage persistence
       const STORAGE_KEY = "greenleaf_cart_v1";
+      const PROMO_KEY = "greenleaf_promo_v1";
+      const ACCOUNTS_KEY = "greenleaf_accounts_v1";
+      const SESSION_KEY = "greenleaf_session_v1";
+      const ORDERS_KEY = "greenleaf_orders_v1";
 
-      function loadCart() {
+      const DEMO_ACCOUNT = {
+        name: "Ananya Rao",
+        email: "ananya.rao@example.com",
+        password: "greenleaf123",
+        city: "Pune, Maharashtra"
+      };
+
+      const DEMO_SEED_ORDER = {
+        orderId: "GLG-410829",
+        customerEmail: "ananya.rao@example.com",
+        date: "2026-11-18T11:20:00.000Z",
+        items: [
+          { id: "copper-steel-bottle", name: "Insulated Copper-Lined Steel Bottle", qty: 1, price: 699, lineTotal: 699, impact: "Replaces 150+ PET bottles" },
+          { id: "bamboo-toothbrush", name: "Bamboo Toothbrush Set (Pack of 4)", qty: 1, price: 249, lineTotal: 249, impact: "Saves 4 plastic brushes" }
+        ],
+        subtotal: 948,
+        promoCode: "GREEN10",
+        discount: 95,
+        total: 853
+      };
+
+      function safeReadJSON(key, fallback) {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return [];
-          const parsed = JSON.parse(raw);
-          if (!Array.isArray(parsed)) return [];
-          return parsed.filter(
-            (item) => item && typeof item.id === "string" && Number.isInteger(item.qty) && item.qty > 0 && PRODUCTS.some((p) => p.id === item.id)
-          );
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
         } catch {
-          return [];
+          return fallback;
         }
       }
 
-      function saveCart(cart) {
+      function safeWriteJSON(key, value) {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+          localStorage.setItem(key, JSON.stringify(value));
         } catch {
           // Ignore storage restrictions
         }
       }
 
+      function loadCart() {
+        const parsed = safeReadJSON(STORAGE_KEY, []);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(
+          (item) => item && typeof item.id === "string" && Number.isInteger(item.qty) && item.qty > 0 && PRODUCTS.some((p) => p.id === item.id)
+        );
+      }
+
+      function saveCart(cart) {
+        safeWriteJSON(STORAGE_KEY, cart);
+      }
+
+      function loadAccounts() {
+        const parsed = safeReadJSON(ACCOUNTS_KEY, []);
+        const list = Array.isArray(parsed) ? parsed : [];
+        if (!list.some((a) => a && a.email === DEMO_ACCOUNT.email)) {
+          list.unshift(DEMO_ACCOUNT);
+        }
+        return list;
+      }
+
+      function loadOrders() {
+        const parsed = safeReadJSON(ORDERS_KEY, null);
+        if (Array.isArray(parsed)) return parsed;
+        return [DEMO_SEED_ORDER];
+      }
+
+      function loadPromo() {
+        try {
+          const code = localStorage.getItem(PROMO_KEY);
+          return code && PROMO_CODES[code] ? code : "";
+        } catch {
+          return "";
+        }
+      }
+
+      function savePromo(code) {
+        try {
+          if (code) {
+            localStorage.setItem(PROMO_KEY, code);
+          } else {
+            localStorage.removeItem(PROMO_KEY);
+          }
+        } catch {
+          // Ignore storage restrictions
+        }
+      }
+
+      function loadSessionEmail() {
+        try {
+          return localStorage.getItem(SESSION_KEY) || "";
+        } catch {
+          return "";
+        }
+      }
+
+      function saveSessionEmail(email) {
+        try {
+          if (email) {
+            localStorage.setItem(SESSION_KEY, email);
+          } else {
+            localStorage.removeItem(SESSION_KEY);
+          }
+        } catch {
+          // Ignore storage restrictions
+        }
+      }
+
+      const initialAccounts = loadAccounts();
+      const initialSessionEmail = loadSessionEmail();
+      const initialUser = initialAccounts.find((a) => a.email === initialSessionEmail) || null;
+
       const state = {
         search: "",
         category: "All",
         cart: loadCart(),
+        promoCode: loadPromo(),
+        accounts: initialAccounts,
+        user: initialUser,
+        orders: loadOrders(),
+        authTab: "signin",
         quickViewId: null,
+        articleId: null,
         isCartOpen: false,
+        isAccountOpen: false,
         orderData: null
       };
 
       // DOM elements
       const els = {
         siteHeader: document.getElementById("siteHeader"),
+        bannerPromoBtn: document.getElementById("bannerPromoBtn"),
         mobileMenuBtn: document.getElementById("mobileMenuBtn"),
         mobileNav: document.getElementById("mobileNav"),
+        accountTriggerBtn: document.getElementById("accountTriggerBtn"),
+        accountBtnLabel: document.getElementById("accountBtnLabel"),
         cartTriggerBtn: document.getElementById("cartTriggerBtn"),
         cartCountBadge: document.getElementById("cartCountBadge"),
         productSearch: document.getElementById("productSearch"),
@@ -2576,13 +3358,21 @@
         filterPills: document.querySelectorAll(".filter-pill"),
         resultsStatus: document.getElementById("resultsStatus"),
         productGrid: document.getElementById("productGrid"),
+        blogGrid: document.getElementById("blogGrid"),
         backdrop: document.getElementById("backdrop"),
         cartDrawer: document.getElementById("cartDrawer"),
         closeCartBtn: document.getElementById("closeCartBtn"),
         drawerItemCount: document.getElementById("drawerItemCount"),
         drawerImpactText: document.getElementById("drawerImpactText"),
         cartItemsContainer: document.getElementById("cartItemsContainer"),
+        promoForm: document.getElementById("promoForm"),
+        promoCodeInput: document.getElementById("promoCodeInput"),
+        promoFeedback: document.getElementById("promoFeedback"),
         cartSubtotal: document.getElementById("cartSubtotal"),
+        discountRow: document.getElementById("discountRow"),
+        discountLabel: document.getElementById("discountLabel"),
+        cartDiscount: document.getElementById("cartDiscount"),
+        cartFinalTotal: document.getElementById("cartFinalTotal"),
         checkoutBtn: document.getElementById("checkoutBtn"),
         continueShoppingBtn: document.getElementById("continueShoppingBtn"),
         quickViewModal: document.getElementById("quickViewModal"),
@@ -2594,6 +3384,13 @@
         orderSummaryBox: document.getElementById("orderSummaryBox"),
         orderEcoNote: document.getElementById("orderEcoNote"),
         orderDoneBtn: document.getElementById("orderDoneBtn"),
+        viewOrderHistoryBtn: document.getElementById("viewOrderHistoryBtn"),
+        accountModal: document.getElementById("accountModal"),
+        closeAccountModalBtn: document.getElementById("closeAccountModalBtn"),
+        accountModalContent: document.getElementById("accountModalContent"),
+        articleModal: document.getElementById("articleModal"),
+        closeArticleModalBtn: document.getElementById("closeArticleModalBtn"),
+        articleModalContent: document.getElementById("articleModalContent"),
         newsletterForm: document.getElementById("newsletterForm"),
         newsletterEmail: document.getElementById("newsletterEmail"),
         newsletterMsg: document.getElementById("newsletterMsg"),
@@ -2706,15 +3503,41 @@
             return { ...product, qty: item.qty, lineTotal };
           })
           .filter(Boolean);
-        return { items: enriched, totalQty, subtotal };
+        const promoInfo = state.promoCode ? PROMO_CODES[state.promoCode] : null;
+        const discount = promoInfo && subtotal > 0 ? Math.round(subtotal * promoInfo.rate) : 0;
+        const finalTotal = Math.max(0, subtotal - discount);
+        return { items: enriched, totalQty, subtotal, discount, finalTotal, promoCode: promoInfo ? state.promoCode : "" };
+      }
+
+      function renderPromoState(subtotal) {
+        const promoInfo = state.promoCode ? PROMO_CODES[state.promoCode] : null;
+        if (promoInfo) {
+          els.promoCodeInput.value = state.promoCode;
+          els.promoFeedback.classList.remove("error");
+          els.promoFeedback.innerHTML = `<span>Applied <strong>${escapeHtml(state.promoCode)}</strong> (${escapeHtml(promoInfo.label)})</span><button type="button" class="promo-remove-btn" id="removePromoBtn">Remove</button>`;
+        } else {
+          if (!els.promoFeedback.classList.contains("error")) {
+            els.promoFeedback.innerHTML = "";
+          }
+        }
+        if (promoInfo && subtotal > 0) {
+          const pct = Math.round(promoInfo.rate * 100);
+          els.discountRow.style.display = "flex";
+          els.discountLabel.textContent = `Promo (${state.promoCode} • ${pct}% off)`;
+        } else {
+          els.discountRow.style.display = "none";
+        }
       }
 
       function renderCart() {
-        const { items, totalQty, subtotal } = getCartDetails();
+        const { items, totalQty, subtotal, discount, finalTotal } = getCartDetails();
         els.cartCountBadge.textContent = String(totalQty);
         els.drawerItemCount.textContent = String(totalQty);
         els.cartSubtotal.textContent = formatINR(subtotal);
+        els.cartDiscount.textContent = "-" + formatINR(discount);
+        els.cartFinalTotal.textContent = formatINR(finalTotal);
         els.checkoutBtn.disabled = items.length === 0;
+        renderPromoState(subtotal);
 
         if (items.length === 0) {
           els.drawerImpactText.textContent = "100% plastic-free & carbon-neutral shipping included";
@@ -2804,8 +3627,40 @@
         renderCart();
       }
 
+      function applyPromoCode(rawCode) {
+        const normalized = String(rawCode || "").trim().toUpperCase();
+        if (!normalized) {
+          els.promoFeedback.classList.add("error");
+          els.promoFeedback.textContent = "Enter a promo code such as GREEN10.";
+          return false;
+        }
+        if (!PROMO_CODES[normalized]) {
+          els.promoFeedback.classList.add("error");
+          els.promoFeedback.textContent = `Code "${normalized}" is not valid. Try GREEN10 for 10% off.`;
+          return false;
+        }
+        state.promoCode = normalized;
+        savePromo(normalized);
+        renderCart();
+        return true;
+      }
+
+      function clearPromoCode() {
+        state.promoCode = "";
+        savePromo("");
+        els.promoCodeInput.value = "";
+        els.promoFeedback.classList.remove("error");
+        els.promoFeedback.innerHTML = "";
+        renderCart();
+      }
+
       function syncBackdropAndScrollLock() {
-        const anyOpen = state.isCartOpen || Boolean(state.quickViewId) || Boolean(state.orderData);
+        const anyOpen =
+          state.isCartOpen ||
+          state.isAccountOpen ||
+          Boolean(state.quickViewId) ||
+          Boolean(state.articleId) ||
+          Boolean(state.orderData);
         els.backdrop.classList.toggle("open", anyOpen);
         els.backdrop.setAttribute("aria-hidden", String(!anyOpen));
         document.body.style.overflow = anyOpen ? "hidden" : "";
@@ -2813,8 +3668,14 @@
 
       function openCartDrawer() {
         state.quickViewId = null;
+        state.articleId = null;
+        state.isAccountOpen = false;
         els.quickViewModal.classList.remove("open");
         els.quickViewModal.setAttribute("aria-hidden", "true");
+        els.articleModal.classList.remove("open");
+        els.articleModal.setAttribute("aria-hidden", "true");
+        els.accountModal.classList.remove("open");
+        els.accountModal.setAttribute("aria-hidden", "true");
         state.isCartOpen = true;
         els.cartDrawer.classList.add("open");
         els.cartDrawer.setAttribute("aria-hidden", "false");
@@ -2913,11 +3774,31 @@
       }
 
       function openOrderConfirmation() {
-        const { items, totalQty, subtotal } = getCartDetails();
+        const { items, totalQty, subtotal, discount, finalTotal, promoCode } = getCartDetails();
         if (items.length === 0) return;
 
         const orderId = generateOrderId();
-        state.orderData = { orderId, items, totalQty, subtotal };
+        const savedOrder = {
+          orderId,
+          customerEmail: state.user ? state.user.email : "guest",
+          date: new Date().toISOString(),
+          items: items.map((i) => ({
+            id: i.id,
+            name: i.name,
+            qty: i.qty,
+            price: i.price,
+            lineTotal: i.lineTotal,
+            impact: i.impact
+          })),
+          subtotal,
+          promoCode: promoCode || "",
+          discount,
+          total: finalTotal
+        };
+
+        state.orders.unshift(savedOrder);
+        safeWriteJSON(ORDERS_KEY, state.orders);
+        state.orderData = savedOrder;
 
         els.generatedOrderId.textContent = orderId;
         els.orderSummaryBox.innerHTML = `
@@ -2934,20 +3815,35 @@
               .join("")}
           </ul>
           <div style="display:flex; justify-content:space-between; color:var(--slate); margin-bottom:4px;">
+            <span>Subtotal</span>
+            <span>${formatINR(subtotal)}</span>
+          </div>
+          ${
+            discount > 0
+              ? `<div style="display:flex; justify-content:space-between; color:var(--sage); font-weight:700; margin-bottom:4px;">
+                  <span>Promo (${escapeHtml(promoCode)})</span>
+                  <span>-${formatINR(discount)}</span>
+                </div>`
+              : ""
+          }
+          <div style="display:flex; justify-content:space-between; color:var(--slate); margin-bottom:4px;">
             <span>Shipping (Carbon-Neutral)</span>
             <span>FREE</span>
           </div>
           <div style="display:flex; justify-content:space-between; font-weight:800; color:var(--forest); font-size:1rem;">
             <span>Total Paid</span>
-            <span>${formatINR(subtotal)}</span>
+            <span>${formatINR(finalTotal)}</span>
           </div>
         `;
 
         els.orderEcoNote.textContent = `Packed plastic-free! Eco impact: ${items.map((i) => i.impact).join(" • ")}.`;
 
-        // Clear cart and close drawer
+        // Clear cart and active promo, then close drawer
         state.cart = [];
+        state.promoCode = "";
         saveCart(state.cart);
+        savePromo("");
+        els.promoCodeInput.value = "";
         renderCart();
         state.isCartOpen = false;
         els.cartDrawer.classList.remove("open");
@@ -2966,10 +3862,297 @@
         syncBackdropAndScrollLock();
       }
 
+      // Eco-Blog rendering & reader modal
+      function renderBlogPosts() {
+        els.blogGrid.innerHTML = BLOG_POSTS.map((post) => {
+          const featured = PRODUCTS.find((p) => p.id === post.featuredProductId);
+          return `
+            <article class="blog-card">
+              <div class="blog-thumb" style="background-color: ${post.bgTint};">
+                <div>
+                  <div class="blog-meta" style="margin-bottom: 6px;">
+                    <span>${escapeHtml(post.category)}</span>
+                  </div>
+                  <span style="font-size: 0.8rem; color: var(--muted); font-weight: 600;">${escapeHtml(post.readTime)}</span>
+                </div>
+                ${featured ? getProductSVG(featured.id) : ""}
+              </div>
+              <div class="blog-body">
+                <h3 class="blog-title">${escapeHtml(post.title)}</h3>
+                <p class="blog-excerpt">${escapeHtml(post.excerpt)}</p>
+                <button type="button" class="blog-read-btn" data-read-article="${post.id}">
+                  <span>Read Article</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                  </svg>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function openArticleModal(postId) {
+        const post = BLOG_POSTS.find((b) => b.id === postId);
+        if (!post) return;
+        const featured = PRODUCTS.find((p) => p.id === post.featuredProductId);
+        state.articleId = postId;
+
+        els.articleModalContent.innerHTML = `
+          <div class="article-hero" style="background-color: ${post.bgTint};">
+            <div class="blog-meta" style="margin-bottom: 8px;">
+              <span>${escapeHtml(post.category)} &bull; ${escapeHtml(post.readTime)}</span>
+            </div>
+            <h2 class="qv-title" id="articleModalTitle" style="font-size: 1.5rem;">${escapeHtml(post.title)}</h2>
+          </div>
+          <div class="article-body">
+            ${post.paragraphs.map((para) => `<p>${escapeHtml(para)}</p>`).join("")}
+            <div class="article-tips">
+              <h4>Quick Sustainability Takeaways</h4>
+              <ul>
+                ${post.tips.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
+              </ul>
+            </div>
+            ${
+              featured
+                ? `<div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-top:10px; border-top:1px solid var(--border-subtle);">
+                    <span style="font-size:0.88rem; color:var(--slate);">Featured essential: <strong>${escapeHtml(featured.name)}</strong> (${formatINR(featured.price)})</span>
+                    <button type="button" class="btn-primary" id="articleFeaturedBtn" data-featured-product="${featured.id}" style="padding:10px 18px; font-size:0.86rem;">Inspect Product</button>
+                  </div>`
+                : ""
+            }
+          </div>
+        `;
+
+        const featuredBtn = document.getElementById("articleFeaturedBtn");
+        if (featuredBtn) {
+          featuredBtn.addEventListener("click", () => {
+            const targetId = featuredBtn.dataset.featuredProduct;
+            closeArticleModal();
+            openQuickView(targetId);
+          });
+        }
+
+        els.articleModal.classList.add("open");
+        els.articleModal.setAttribute("aria-hidden", "false");
+        syncBackdropAndScrollLock();
+        els.closeArticleModalBtn.focus();
+      }
+
+      function closeArticleModal() {
+        state.articleId = null;
+        els.articleModal.classList.remove("open");
+        els.articleModal.setAttribute("aria-hidden", "true");
+        syncBackdropAndScrollLock();
+      }
+
+      // Customer Account Modal (Sign In / Register / Profile & Order History)
+      function updateAccountHeader() {
+        if (state.user) {
+          const firstName = state.user.name.trim().split(/\s+/)[0] || "Account";
+          els.accountBtnLabel.textContent = firstName;
+          els.accountTriggerBtn.classList.add("signed-in");
+        } else {
+          els.accountBtnLabel.textContent = "Sign In";
+          els.accountTriggerBtn.classList.remove("signed-in");
+        }
+      }
+
+      function claimGuestOrdersForUser(email) {
+        let changed = false;
+        state.orders.forEach((order) => {
+          if (order.customerEmail === "guest") {
+            order.customerEmail = email;
+            changed = true;
+          }
+        });
+        if (changed) {
+          safeWriteJSON(ORDERS_KEY, state.orders);
+        }
+      }
+
+      function formatOrderDate(iso) {
+        try {
+          return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+        } catch {
+          return "Recent";
+        }
+      }
+
+      function getInitials(name) {
+        return String(name || "GL")
+          .trim()
+          .split(/\s+/)
+          .slice(0, 2)
+          .map((w) => w[0].toUpperCase())
+          .join("");
+      }
+
+      function renderAccountModal() {
+        updateAccountHeader();
+
+        if (!state.user) {
+          const isSignIn = state.authTab === "signin";
+          els.accountModalContent.innerHTML = `
+            <span class="section-eyebrow">GreenLeaf Community Account</span>
+            <h2 class="qv-title" id="accountModalTitle" style="margin-top:4px;">${isSignIn ? "Welcome Back" : "Create Your Eco Account"}</h2>
+            <p style="margin:6px 0 0; color:var(--slate); font-size:0.9rem;">
+              Sign in or register to view your eco profile and track past checkout orders.
+            </p>
+
+            <div class="auth-tabs" role="tablist">
+              <button type="button" class="auth-tab ${isSignIn ? "active" : ""}" id="tabSignIn" role="tab" aria-selected="${isSignIn}">Sign In</button>
+              <button type="button" class="auth-tab ${!isSignIn ? "active" : ""}" id="tabRegister" role="tab" aria-selected="${!isSignIn}">Register</button>
+            </div>
+
+            ${
+              isSignIn
+                ? `
+                <form class="auth-form" id="signInForm" novalidate>
+                  <div class="form-field">
+                    <label for="signInEmail">Email Address</label>
+                    <input type="email" id="signInEmail" placeholder="ananya.rao@example.com" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="signInPassword">Password</label>
+                    <input type="password" id="signInPassword" placeholder="Enter your password" required />
+                  </div>
+                  <p class="form-error" id="authErrorMsg" aria-live="polite"></p>
+                  <button type="submit" class="btn-primary" style="width:100%;">Sign In to Account</button>
+                </form>
+                <div class="demo-account-box">
+                  <span>Quick preview: <strong>${escapeHtml(DEMO_ACCOUNT.email)}</strong></span>
+                  <button type="button" class="btn-secondary" id="demoLoginBtn" style="padding:7px 14px; font-size:0.82rem;">Use Demo Account</button>
+                </div>`
+                : `
+                <form class="auth-form" id="registerForm" novalidate>
+                  <div class="form-field">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" placeholder="Rohan Sharma" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" placeholder="rohan@example.com" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="regCity">City (Optional)</label>
+                    <input type="text" id="regCity" placeholder="Mumbai, Maharashtra" />
+                  </div>
+                  <div class="form-field">
+                    <label for="regPassword">Password (min 6 characters)</label>
+                    <input type="password" id="regPassword" placeholder="Create a password" required />
+                  </div>
+                  <p class="form-error" id="authErrorMsg" aria-live="polite"></p>
+                  <button type="submit" class="btn-primary" style="width:100%;">Create Eco Account</button>
+                </form>`
+            }
+          `;
+          return;
+        }
+
+        const userOrders = state.orders.filter((o) => o.customerEmail === state.user.email);
+        const totalItemsBought = userOrders.reduce((acc, o) => acc + o.items.reduce((s, i) => s + i.qty, 0), 0);
+        const totalSpent = userOrders.reduce((acc, o) => acc + o.total, 0);
+
+        els.accountModalContent.innerHTML = `
+          <span class="section-eyebrow">Eco Member Profile</span>
+          <h2 class="qv-title" id="accountModalTitle" style="margin-top:4px;">Your Account &amp; Order History</h2>
+
+          <div class="profile-header">
+            <div class="profile-identity">
+              <div class="profile-avatar" aria-hidden="true">${escapeHtml(getInitials(state.user.name))}</div>
+              <div>
+                <div style="font-weight:700; color:var(--forest); font-size:1.02rem;">${escapeHtml(state.user.name)}</div>
+                <div style="font-size:0.84rem; color:var(--slate);">${escapeHtml(state.user.email)}</div>
+                ${state.user.city ? `<div style="font-size:0.78rem; color:var(--muted);">${escapeHtml(state.user.city)}</div>` : ""}
+              </div>
+            </div>
+            <button type="button" class="btn-secondary" id="signOutBtn" style="padding:8px 16px; font-size:0.84rem;">Sign Out</button>
+          </div>
+
+          <div class="profile-stats">
+            <div class="profile-stat">
+              <strong>${userOrders.length}</strong>
+              <span>Orders Placed</span>
+            </div>
+            <div class="profile-stat">
+              <strong>${totalItemsBought}</strong>
+              <span>Eco Items</span>
+            </div>
+            <div class="profile-stat">
+              <strong>${formatINR(totalSpent)}</strong>
+              <span>Total Spent</span>
+            </div>
+          </div>
+
+          <h3 style="margin:0 0 10px; font-size:0.96rem; color:var(--forest);">Past Order History</h3>
+          ${
+            userOrders.length === 0
+              ? `<p style="margin:0; padding:18px; background:var(--cream); border-radius:12px; font-size:0.88rem; color:var(--muted);">No orders placed yet. Complete checkout from your cart to track orders here.</p>`
+              : `<div class="order-history-list">
+                  ${userOrders
+                    .map(
+                      (order) => `
+                    <div class="history-card">
+                      <div class="history-top">
+                        <span class="history-id">${escapeHtml(order.orderId)}</span>
+                        <span style="font-size:0.78rem; color:var(--muted);">${escapeHtml(formatOrderDate(order.date))}</span>
+                        <span class="history-status">Confirmed</span>
+                      </div>
+                      <ul class="history-items">
+                        ${order.items.map((it) => `<li>${escapeHtml(it.name)} &times; ${it.qty} (${formatINR(it.lineTotal)})</li>`).join("")}
+                      </ul>
+                      <div class="history-bottom">
+                        <span>
+                          Total Paid: <strong style="color:var(--forest);">${formatINR(order.total)}</strong>
+                          ${order.promoCode ? `<span style="color:var(--sage); font-size:0.76rem;"> (${escapeHtml(order.promoCode)} applied)</span>` : ""}
+                        </span>
+                        <button type="button" class="reorder-btn" data-reorder-id="${escapeHtml(order.orderId)}">Reorder</button>
+                      </div>
+                    </div>`
+                    )
+                    .join("")}
+                </div>`
+          }
+        `;
+      }
+
+      function openAccountModal() {
+        state.quickViewId = null;
+        state.articleId = null;
+        state.orderData = null;
+        state.isCartOpen = false;
+        els.quickViewModal.classList.remove("open");
+        els.quickViewModal.setAttribute("aria-hidden", "true");
+        els.articleModal.classList.remove("open");
+        els.articleModal.setAttribute("aria-hidden", "true");
+        els.orderModal.classList.remove("open");
+        els.orderModal.setAttribute("aria-hidden", "true");
+        els.cartDrawer.classList.remove("open");
+        els.cartDrawer.setAttribute("aria-hidden", "true");
+
+        renderAccountModal();
+        state.isAccountOpen = true;
+        els.accountModal.classList.add("open");
+        els.accountModal.setAttribute("aria-hidden", "false");
+        syncBackdropAndScrollLock();
+        els.closeAccountModalBtn.focus();
+      }
+
+      function closeAccountModal() {
+        state.isAccountOpen = false;
+        els.accountModal.classList.remove("open");
+        els.accountModal.setAttribute("aria-hidden", "true");
+        syncBackdropAndScrollLock();
+      }
+
       function closeAllOverlays() {
         closeCartDrawer();
         closeQuickView();
         closeOrderModal();
+        closeAccountModal();
+        closeArticleModal();
       }
 
       // Event Listeners
@@ -3046,6 +4229,116 @@
       els.cartTriggerBtn.addEventListener("click", openCartDrawer);
       els.closeCartBtn.addEventListener("click", closeCartDrawer);
       els.continueShoppingBtn.addEventListener("click", closeCartDrawer);
+      els.accountTriggerBtn.addEventListener("click", openAccountModal);
+      els.closeAccountModalBtn.addEventListener("click", closeAccountModal);
+      els.closeArticleModalBtn.addEventListener("click", closeArticleModal);
+
+      els.bannerPromoBtn.addEventListener("click", () => {
+        applyPromoCode("GREEN10");
+        openCartDrawer();
+      });
+
+      els.promoForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        applyPromoCode(els.promoCodeInput.value);
+      });
+
+      els.promoFeedback.addEventListener("click", (e) => {
+        if (e.target.closest("#removePromoBtn")) {
+          clearPromoCode();
+        }
+      });
+
+      els.blogGrid.addEventListener("click", (e) => {
+        const readBtn = e.target.closest("[data-read-article]");
+        if (readBtn) {
+          openArticleModal(readBtn.dataset.readArticle);
+        }
+      });
+
+      els.accountModalContent.addEventListener("click", (e) => {
+        if (e.target.closest("#tabSignIn")) {
+          state.authTab = "signin";
+          renderAccountModal();
+          return;
+        }
+        if (e.target.closest("#tabRegister")) {
+          state.authTab = "register";
+          renderAccountModal();
+          return;
+        }
+        if (e.target.closest("#demoLoginBtn")) {
+          state.user = DEMO_ACCOUNT;
+          saveSessionEmail(DEMO_ACCOUNT.email);
+          claimGuestOrdersForUser(DEMO_ACCOUNT.email);
+          renderAccountModal();
+          return;
+        }
+        if (e.target.closest("#signOutBtn")) {
+          state.user = null;
+          state.authTab = "signin";
+          saveSessionEmail("");
+          renderAccountModal();
+          return;
+        }
+        const reorderBtn = e.target.closest("[data-reorder-id]");
+        if (reorderBtn) {
+          const order = state.orders.find((o) => o.orderId === reorderBtn.dataset.reorderId);
+          if (order) {
+            order.items.forEach((it) => addToCart(it.id, it.qty, false));
+            openCartDrawer();
+          }
+        }
+      });
+
+      els.accountModalContent.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById("authErrorMsg");
+        if (e.target.id === "signInForm") {
+          const email = document.getElementById("signInEmail").value.trim().toLowerCase();
+          const password = document.getElementById("signInPassword").value;
+          const match = state.accounts.find((a) => a.email.toLowerCase() === email && a.password === password);
+          if (!match) {
+            errEl.textContent = "Invalid email or password. Try Demo Account or create a new one.";
+            return;
+          }
+          state.user = match;
+          saveSessionEmail(match.email);
+          claimGuestOrdersForUser(match.email);
+          renderAccountModal();
+          return;
+        }
+
+        if (e.target.id === "registerForm") {
+          const name = document.getElementById("regName").value.trim();
+          const email = document.getElementById("regEmail").value.trim().toLowerCase();
+          const city = document.getElementById("regCity").value.trim();
+          const password = document.getElementById("regPassword").value;
+          if (!name) {
+            errEl.textContent = "Please enter your full name.";
+            return;
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            errEl.textContent = "Please enter a valid email address.";
+            return;
+          }
+          if (password.length < 6) {
+            errEl.textContent = "Password must be at least 6 characters.";
+            return;
+          }
+          if (state.accounts.some((a) => a.email.toLowerCase() === email)) {
+            errEl.textContent = "An account with this email already exists. Please Sign In.";
+            return;
+          }
+          const newUser = { name, email, city, password };
+          state.accounts.push(newUser);
+          safeWriteJSON(ACCOUNTS_KEY, state.accounts);
+          state.user = newUser;
+          saveSessionEmail(newUser.email);
+          claimGuestOrdersForUser(newUser.email);
+          renderAccountModal();
+        }
+      });
 
       els.cartItemsContainer.addEventListener("click", (e) => {
         const emptyBtn = e.target.closest("#emptyShopBtn");
@@ -3077,6 +4370,7 @@
       els.closeQuickViewBtn.addEventListener("click", closeQuickView);
       els.closeOrderModalBtn.addEventListener("click", closeOrderModal);
       els.orderDoneBtn.addEventListener("click", closeOrderModal);
+      els.viewOrderHistoryBtn.addEventListener("click", openAccountModal);
       els.backdrop.addEventListener("click", closeAllOverlays);
 
       // Clicking modal wrapper outside modal-card closes modal
@@ -3086,6 +4380,14 @@
 
       els.orderModal.addEventListener("click", (e) => {
         if (e.target === els.orderModal) closeOrderModal();
+      });
+
+      els.accountModal.addEventListener("click", (e) => {
+        if (e.target === els.accountModal) closeAccountModal();
+      });
+
+      els.articleModal.addEventListener("click", (e) => {
+        if (e.target === els.articleModal) closeArticleModal();
       });
 
       document.addEventListener("keydown", (e) => {
@@ -3112,7 +4414,9 @@
 
       // Initial render
       renderCatalogue();
+      renderBlogPosts();
       renderCart();
+      updateAccountHeader();
     })();
   </script>
 </body>
